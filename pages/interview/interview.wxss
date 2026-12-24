@@ -1,0 +1,241 @@
+.setup-card {
+    background: linear-gradient(155deg, #1f2333 0%, #2c2f4a 55%, #3b3277 100%);
+    border-radius: 32rpx;
+    padding: 34rpx 30rpx;
+    color: #ffffff;
+    margin-bottom: 28rpx;
+    box-shadow: 0 16rpx 36rpx rgba(31, 35, 51, 0.28);
+}
+
+.setup-title {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 800;
+}
+
+.setup-sub {
+    display: block;
+    font-size: 24rpx;
+    opacity: 0.8;
+    line-height: 1.7;
+    margin-top: 12rpx;
+}
+
+.step-block {
+    margin-top: 28rpx;
+}
+
+.step-label {
+    display: block;
+    font-size: 23rpx;
+    opacity: 0.72;
+    margin-bottom: 14rpx;
+    letter-spacing: 1rpx;
+}
+
+.setup-picker {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 22rpx;
+    padding: 20rpx 24rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sp-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.sp-sub {
+    display: block;
+    font-size: 22rpx;
+    opacity: 0.7;
+    margin-top: 4rpx;
+}
+
+.sp-arrow {
+    font-size: 24rpx;
+    opacity: 0.8;
+}
+
+.round-row {
+    display: flex;
+}
+
+.round-item {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20rpx;
+    padding: 20rpx;
+    margin-right: 16rpx;
+    border: 2rpx solid transparent;
+}
+
+.round-item:last-child {
+    margin-right: 0;
+}
+
+.round-on {
+    background: rgba(124, 92, 255, 0.3);
+    border-color: #a78bfa;
+}
+
+.round-name {
+    display: block;
+    font-size: 27rpx;
+    font-weight: 700;
+}
+
+.round-desc {
+    display: block;
+    font-size: 21rpx;
+    opacity: 0.72;
+    margin-top: 8rpx;
+    line-height: 1.5;
+}
+
+.mode-row {
+    display: flex;
+}
+
+.mode-item {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20rpx;
+    padding: 20rpx 10rpx;
+    margin-right: 14rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 2rpx solid transparent;
+}
+
+.mode-item:last-child {
+    margin-right: 0;
+}
+
+.mode-on {
+    background: rgba(124, 92, 255, 0.3);
+    border-color: #a78bfa;
+}
+
+.mode-icon {
+    font-size: 38rpx;
+    margin-bottom: 8rpx;
+}
+
+.mode-name {
+    font-size: 26rpx;
+    font-weight: 700;
+}
+
+.mode-desc {
+    font-size: 20rpx;
+    opacity: 0.7;
+    margin-top: 6rpx;
+    line-height: 1.45;
+}
+
+.mode-note {
+    display: block;
+    font-size: 21rpx;
+    opacity: 0.78;
+    line-height: 1.6;
+    margin-top: 14rpx;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 14rpx;
+    padding: 14rpx 18rpx;
+}
+
+.start-btn {
+    margin-top: 32rpx;
+    background: linear-gradient(135deg, #7c5cff, #a78bfa);
+    color: #ffffff;
+    font-size: 32rpx;
+    box-shadow: 0 14rpx 28rpx rgba(124, 92, 255, 0.4);
+}
+
+.his-card {
+    background: #ffffff;
+    border-radius: 26rpx;
+    padding: 28rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 8rpx 24rpx rgba(24, 32, 64, 0.05);
+}
+
+.his-title {
+    display: block;
+    font-size: 31rpx;
+    font-weight: 700;
+    color: #151a2d;
+}
+
+.his-sub {
+    display: block;
+    font-size: 24rpx;
+    color: #6b7280;
+    margin-top: 10rpx;
+}
+
+.his-date {
+    display: block;
+    font-size: 22rpx;
+    color: #9aa0b2;
+    margin-top: 6rpx;
+}
+
+.his-foot {
+    margin-top: 20rpx;
+    padding-top: 18rpx;
+    border-top: 2rpx solid #f3f4f9;
+}
+
+.his-link {
+    font-size: 24rpx;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.score-box {
+    min-width: 104rpx;
+    padding: 10rpx 14rpx;
+    border-radius: 20rpx;
+    background: #f5f6fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 16rpx;
+    flex-shrink: 0;
+}
+
+.score-box-num {
+    font-size: 36rpx;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #4f46e5;
+}
+
+.score-box-label {
+    font-size: 18rpx;
+    color: #8a90a2;
+    margin-top: 4rpx;
+}
+
+.score-box.score-good { background: #f0fbf6; }
+.score-box.score-good .score-box-num { color: #0e9f6e; }
+.score-box.score-brand { background: #f1f2ff; }
+.score-box.score-warn { background: #fff8ec; }
+.score-box.score-warn .score-box-num { color: #d97706; }
+.score-box.score-muted .score-box-num { color: #8a90a2; }
+
+.tips-dark {
+    background: #f7f8fc;
+    border-radius: 18rpx;
+    padding: 20rpx 22rpx;
+    font-size: 24rpx;
+    color: #6b7280;
+    line-height: 1.6;
+}

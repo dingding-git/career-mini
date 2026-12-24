@@ -1,0 +1,76 @@
+<view class="page talent-page">
+  <view class="card picker-card">
+    <text class="field-label">选择要招聘的岗位</text>
+    <picker range="{{jobOptions}}" range-key="title" value="{{pickerIndex}}" bindchange="onJobChange">
+      <view class="picker-box">
+        <text>{{jobOptions[pickerIndex].title}} · {{jobOptions[pickerIndex].company}}</text>
+        <text class="muted">切换 ⌄</text>
+      </view>
+    </picker>
+    <view class="match-note" wx:if="{{job}}">
+      <text class="mn-title">「{{job.title}}」共 {{candidates.length}} 名候选学生，{{hasSkillsCount}} 人有技能档案</text>
+      <text class="mn-desc">排序依据：岗位技能覆盖度 + 项目经历相关性 + 求职意向匹配。勾选学生后可一键生成针对该岗位的定制简历并批量导出。</text>
+    </view>
+  </view>
+
+  <block wx:if="{{candidates.length}}">
+    <view class="row between select-row">
+      <view class="row" bindtap="toggleAll">
+        <view class="checkbox {{allSelected ? 'checked' : ''}}">{{allSelected ? '✓' : ''}}</view>
+        <text class="select-all">全选（{{candidates.length}} 人）</text>
+      </view>
+      <text class="muted small">已选 {{selectedCount}} 人</text>
+    </view>
+
+    <view class="cand-card" wx:for="{{candidates}}" wx:key="id">
+      <view class="row between">
+        <view class="row grow" data-id="{{item.id}}" bindtap="toggleCandidate">
+          <view class="checkbox {{item.selected ? 'checked' : ''}}">{{item.selected ? '✓' : ''}}</view>
+          <view class="avatar stu-avatar">{{item.avatar}}</view>
+          <view class="grow">
+            <text class="stu-name">{{item.name}}</text>
+            <text class="stu-sub">{{item.gradeMajor}}{{item.targetTitle ? ' · 意向 ' + item.targetTitle : ''}}</text>
+          </view>
+        </view>
+        <view class="score-box score-{{item.cls}}">
+          <text class="score-box-num">{{item.score}}</text>
+          <text class="score-box-label">{{item.level}}</text>
+        </view>
+      </view>
+
+      <view class="cand-block" wx:if="{{item.matched.length}}">
+        <text class="cand-label">匹配技能</text>
+        <view class="row wrap">
+          <text class="chip chip-good" wx:for="{{item.matched}}" wx:for-item="sk" wx:key="*this">{{sk}}</text>
+        </view>
+      </view>
+      <view class="cand-block" wx:if="{{item.missing.length}}">
+        <text class="cand-label">待补齐</text>
+        <view class="row wrap">
+          <text class="chip chip-warn" wx:for="{{item.missing}}" wx:for-item="sk" wx:key="*this">{{sk}}</text>
+        </view>
+      </view>
+      <view class="cand-reasons">
+        <text class="cand-reason" wx:for="{{item.reasons}}" wx:key="*this">· {{item}}</text>
+      </view>
+
+      <view class="row between cand-foot">
+        <text class="small muted">{{item.hasResume ? '已生成该岗位定制简历' : '尚未生成该岗位简历'}}</text>
+        <view class="btn btn-sm btn-primary" data-id="{{item.id}}" bindtap="generateOne">{{item.hasResume ? '查看定制简历' : '生成定制简历'}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:else>
+    <text class="empty-emoji">🤝</text>
+    <text>暂无学生数据，或岗位库为空</text>
+  </view>
+
+  <view class="export-bar" wx:if="{{candidates.length}}">
+    <view class="export-info">
+      <text class="export-count">已选 {{selectedCount}} 人</text>
+      <text class="export-tip">批量生成定制简历并复制</text>
+    </view>
+    <view class="btn export-btn {{selectedCount ? '' : 'btn-disabled'}}" bindtap="exportSelected">批量导出简历</view>
+  </view>
+</view>

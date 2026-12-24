@@ -1,0 +1,237 @@
+.board-hero {
+    background: linear-gradient(150deg, #1f2333 0%, #2f2c5c 60%, #4f46e5 100%);
+    border-radius: 32rpx;
+    padding: 32rpx 30rpx;
+    color: #ffffff;
+    margin-bottom: 24rpx;
+    box-shadow: 0 16rpx 36rpx rgba(31, 35, 51, 0.22);
+}
+
+.bh-title {
+    display: block;
+    font-size: 38rpx;
+    font-weight: 800;
+}
+
+.bh-sub {
+    display: block;
+    font-size: 23rpx;
+    opacity: 0.75;
+    margin-top: 10rpx;
+    line-height: 1.6;
+}
+
+.bh-copy {
+    flex-shrink: 0;
+    font-size: 23rpx;
+    padding: 12rpx 24rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.16);
+    margin-left: 16rpx;
+}
+
+.bh-stats {
+    display: flex;
+    margin-top: 28rpx;
+    padding-top: 24rpx;
+    border-top: 2rpx solid rgba(255, 255, 255, 0.12);
+}
+
+.bh-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.bh-num {
+    font-size: 40rpx;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.bh-label {
+    font-size: 20rpx;
+    opacity: 0.7;
+    margin-top: 8rpx;
+}
+
+.gap-row {
+    display: flex;
+    align-items: center;
+    padding: 14rpx 0;
+}
+
+.gap-name {
+    width: 200rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #374151;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.gap-bar {
+    flex: 1;
+    height: 14rpx;
+    background: #eef0f6;
+    border-radius: 999rpx;
+    overflow: hidden;
+    margin: 0 20rpx;
+}
+
+.gap-fill {
+    height: 100%;
+    border-radius: 999rpx;
+    background: linear-gradient(90deg, #f59e0b, #f97316);
+}
+
+.gap-count {
+    width: 80rpx;
+    text-align: right;
+    font-size: 24rpx;
+    color: #8a90a2;
+}
+
+.teach-tip {
+    background: #f7f8fc;
+    border-radius: 18rpx;
+    padding: 20rpx 22rpx;
+    font-size: 24rpx;
+    color: #6b7280;
+    line-height: 1.65;
+    margin-top: 16rpx;
+}
+
+.want-tag {
+    display: inline-block;
+    padding: 10rpx 22rpx;
+    border-radius: 999rpx;
+    background: #fff3e0;
+    color: #b45309;
+    font-size: 24rpx;
+    margin: 0 12rpx 12rpx 0;
+}
+
+.link {
+    font-size: 24rpx;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.grade-scroll {
+    white-space: nowrap;
+    margin-bottom: 20rpx;
+}
+
+.grade-row {
+    display: flex;
+}
+
+.grade-item {
+    padding: 10rpx 28rpx;
+    border-radius: 999rpx;
+    background: #ffffff;
+    color: #555c70;
+    font-size: 25rpx;
+    margin-right: 14rpx;
+    flex-shrink: 0;
+    box-shadow: 0 4rpx 12rpx rgba(24, 32, 64, 0.04);
+}
+
+.grade-on {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.stu-card {
+    background: #ffffff;
+    border-radius: 28rpx;
+    padding: 28rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 8rpx 24rpx rgba(24, 32, 64, 0.05);
+}
+
+.stu-avatar {
+    width: 80rpx;
+    height: 80rpx;
+    font-size: 32rpx;
+}
+
+.stu-name {
+    display: block;
+    font-size: 31rpx;
+    font-weight: 700;
+    color: #151a2d;
+}
+
+.stu-sub {
+    display: block;
+    font-size: 23rpx;
+    color: #8a90a2;
+    margin-top: 8rpx;
+}
+
+.stu-block {
+    margin-top: 18rpx;
+    padding-top: 16rpx;
+    border-top: 2rpx solid #f4f5fa;
+}
+
+.stu-block-label {
+    display: block;
+    font-size: 22rpx;
+    color: #9aa0b2;
+    margin-bottom: 10rpx;
+}
+
+.stu-foot {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 18rpx;
+    padding-top: 16rpx;
+    border-top: 2rpx solid #f4f5fa;
+}
+
+.stu-foot-item {
+    font-size: 23rpx;
+    color: #6b7280;
+    margin-right: 26rpx;
+}
+
+.score-box {
+    min-width: 104rpx;
+    padding: 10rpx 14rpx;
+    border-radius: 20rpx;
+    background: #f5f6fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 16rpx;
+    flex-shrink: 0;
+}
+
+.score-box-num {
+    font-size: 36rpx;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #4f46e5;
+}
+
+.score-box-label {
+    font-size: 18rpx;
+    color: #8a90a2;
+    margin-top: 4rpx;
+}
+
+.score-box.score-good { background: #f0fbf6; }
+.score-box.score-good .score-box-num { color: #0e9f6e; }
+.score-box.score-brand { background: #f1f2ff; }
+.score-box.score-warn { background: #fff8ec; }
+.score-box.score-warn .score-box-num { color: #d97706; }
+.score-box.score-muted .score-box-num { color: #8a90a2; }
+
+.ml16 {
+    margin-left: 16rpx;
+}

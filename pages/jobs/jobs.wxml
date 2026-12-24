@@ -1,0 +1,60 @@
+<view class="page jobs-page">
+  <view class="top">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索岗位、公司或技能，如：大模型 / Python" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+      <text class="clear-btn" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+    </view>
+    <view class="row between mt24">
+      <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="filter-row">
+          <view class="filter-item {{filter === item.key ? 'filter-active' : ''}}" wx:for="{{filters}}" wx:key="key" data-key="{{item.key}}" bindtap="onFilter">{{item.label}}</view>
+        </view>
+      </scroll-view>
+      <view class="add-btn" bindtap="goAdd">＋ 录入岗位</view>
+    </view>
+  </view>
+
+  <view class="result-tip" wx:if="{{isStudent && hasSkills}}">
+    <text>已按你的人岗匹配度排序 · 共 {{jobs.length}} 个岗位</text>
+  </view>
+  <view class="result-tip" wx:else>
+    <text>岗位库共 {{allCount}} 个岗位 · 老师、学生、校友均可录入</text>
+  </view>
+  <view class="result-tip restore-tip" wx:if="{{hiddenCount}}">
+    <text>已从你的列表移除 {{hiddenCount}} 个岗位</text>
+    <text class="restore-link" bindtap="restoreJobs">恢复显示</text>
+  </view>
+
+  <view wx:if="{{jobs.length}}">
+    <view class="job-card" wx:for="{{jobs}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="row between">
+        <view class="grow">
+          <view class="row">
+            <text class="job-title">{{item.title}}</text>
+            <text class="chip chip-brand job-type">{{item.type}}</text>
+          </view>
+          <text class="job-sub">{{item.company}} · {{item.city}} · {{item.salary}}</text>
+        </view>
+        <view class="score-box score-{{item.cls}}" wx:if="{{item.hasScore}}">
+          <text class="score-box-num">{{item.score}}</text>
+          <text class="score-box-label">{{item.level}}</text>
+        </view>
+      </view>
+      <view class="row wrap mt16">
+        <text class="chip" wx:for="{{item.skills}}" wx:for-item="sk" wx:key="*this">{{sk}}</text>
+        <text class="chip chip-more" wx:if="{{item.moreSkills}}">+{{item.moreSkills}}</text>
+      </view>
+      <view class="row between mt16">
+        <text class="job-date">{{item.date}} 发布</text>
+        <text class="job-more">查看详情与技能分析 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-emoji">🔍</text>
+    <text>{{searched ? '没有找到符合条件的岗位，换个关键词或筛选条件试试' : '岗位库还是空的，快来录入第一个岗位需求'}}</text>
+    <view class="btn btn-primary btn-sm mt24" bindtap="goAdd" wx:if="{{!searched}}">＋ 录入岗位</view>
+  </view>
+</view>

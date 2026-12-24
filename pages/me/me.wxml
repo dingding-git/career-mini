@@ -1,0 +1,136 @@
+<view class="me-page" wx:if="{{user}}">
+  <view class="me-hero">
+    <view class="row">
+      <view class="avatar me-avatar">{{avatar}}</view>
+      <view class="grow ml20">
+        <view class="row">
+          <text class="me-name">{{user.name}}</text>
+          <text class="me-role">{{roleLabel}}</text>
+        </view>
+        <text class="me-line">{{profileLine}}</text>
+      </view>
+    </view>
+    <text class="me-bio" wx:if="{{user.bio}}">{{user.bio}}</text>
+    <view class="me-target" wx:if="{{user.role === 'student'}}">
+      <text class="me-target-label">目标岗位</text>
+      <text class="me-target-value">{{targetText}}</text>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="stat-card">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.skills}}</text>
+        <text class="stat-label">技能</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.projects}}</text>
+        <text class="stat-label">项目</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.resumes}}</text>
+        <text class="stat-label">简历</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.interviews}}</text>
+        <text class="stat-label">面试</text>
+      </view>
+    </view>
+
+    <view class="menu-group" wx:for="{{menuGroups}}" wx:key="title">
+      <text class="group-title">{{item.title}}</text>
+      <view class="menu-card">
+        <view class="menu-item" wx:for="{{item.items}}" wx:for-item="mi" wx:key="key" data-action="{{mi.action}}" data-url="{{mi.url}}" data-tab="{{mi.tab}}" bindtap="onMenuTap">
+          <text class="menu-icon">{{mi.icon}}</text>
+          <view class="grow">
+            <text class="menu-text">{{mi.text}}</text>
+            <text class="menu-desc">{{mi.desc}}</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <text class="version">职途AI · AI 赋能职业发展与面试指导</text>
+  </view>
+
+  <!-- 编辑资料弹层 -->
+  <view class="mask" wx:if="{{showEdit}}" bindtap="closeEdit">
+    <view class="sheet safe-bottom" catchtap="noop">
+      <view class="sheet-title">编辑个人资料</view>
+
+      <view class="form-item">
+        <view class="field-label">姓名 / 昵称 *</view>
+        <input class="input" value="{{editForm.name}}" data-field="name" bindinput="onEditInput" />
+      </view>
+
+      <view class="row">
+        <view class="form-item grow mr16">
+          <view class="field-label">手机号</view>
+          <input class="input" placeholder="用于简历联系方式" value="{{editForm.phone}}" data-field="phone" bindinput="onEditInput" />
+        </view>
+        <view class="form-item grow">
+          <view class="field-label">邮箱</view>
+          <input class="input" placeholder="用于简历联系方式" value="{{editForm.email}}" data-field="email" bindinput="onEditInput" />
+        </view>
+      </view>
+
+      <block wx:if="{{user.role === 'student'}}">
+        <view class="row">
+          <view class="form-item grow mr16">
+            <view class="field-label">学校</view>
+            <input class="input" value="{{editForm.school}}" data-field="school" bindinput="onEditInput" />
+          </view>
+          <view class="form-item grow">
+            <view class="field-label">专业</view>
+            <input class="input" value="{{editForm.major}}" data-field="major" bindinput="onEditInput" />
+          </view>
+        </view>
+        <view class="row">
+          <view class="form-item grow mr16">
+            <view class="field-label">年级</view>
+            <picker range="{{gradeOptions}}" value="{{gradeIndex}}" bindchange="onGradeChange">
+              <view class="picker-box">{{gradeOptions[gradeIndex]}}<text class="muted">⌄</text></view>
+            </picker>
+          </view>
+          <view class="form-item grow">
+            <view class="field-label">目标岗位名称</view>
+            <input class="input" placeholder="与岗位库名称一致可自动关联" value="{{editForm.targetJobTitle}}" data-field="targetJobTitle" bindinput="onEditInput" />
+          </view>
+        </view>
+        <view class="form-item">
+          <view class="field-label">荣誉奖项（可选，会写入简历）</view>
+          <textarea class="textarea" style="min-height:120rpx;" placeholder="例如：校级一等奖学金；计算机设计大赛省二等奖" value="{{editForm.awards}}" data-field="awards" bindinput="onEditInput" maxlength="160"></textarea>
+        </view>
+      </block>
+
+      <block wx:if="{{user.role === 'teacher'}}">
+        <view class="form-item">
+          <view class="field-label">学院 / 部门</view>
+          <input class="input" value="{{editForm.school}}" data-field="school" bindinput="onEditInput" />
+        </view>
+      </block>
+
+      <block wx:if="{{user.role === 'enterprise'}}">
+        <view class="row">
+          <view class="form-item grow mr16">
+            <view class="field-label">公司 / 单位</view>
+            <input class="input" value="{{editForm.company}}" data-field="company" bindinput="onEditInput" />
+          </view>
+          <view class="form-item grow">
+            <view class="field-label">职务</view>
+            <input class="input" value="{{editForm.title}}" data-field="title" bindinput="onEditInput" />
+          </view>
+        </view>
+      </block>
+
+      <view class="form-item">
+        <view class="field-label">个人简介</view>
+        <textarea class="textarea" style="min-height:120rpx;" placeholder="一句话介绍自己" value="{{editForm.bio}}" data-field="bio" bindinput="onEditInput" maxlength="120"></textarea>
+      </view>
+
+      <view class="btn btn-primary" bindtap="saveEdit">保存资料</view>
+      <view class="btn btn-plain mt16" bindtap="closeEdit">取消</view>
+    </view>
+  </view>
+</view>

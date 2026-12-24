@@ -1,0 +1,82 @@
+<view class="page">
+  <!-- 学生端：生成简历 -->
+  <block wx:if="{{isStudent}}">
+    <view class="gen-card">
+      <text class="gen-title">AI 一键生成简历</text>
+      <text class="gen-sub">根据你的技能自评和项目经历，结合目标岗位要求，自动生成整洁规范、不超过 A4 一页的定制简历，生成后可自由编辑。</text>
+      <view class="gen-picker">
+        <picker range="{{jobOptions}}" range-key="title" value="{{pickerIndex}}" bindchange="onJobChange">
+          <view class="row between">
+            <view class="grow">
+              <text class="gen-pick-label">目标岗位</text>
+              <text class="gen-pick-value">{{jobOptions[pickerIndex].title}}</text>
+            </view>
+            <text class="gen-pick-arrow">切换 ⌄</text>
+          </view>
+        </picker>
+      </view>
+      <view class="btn gen-btn {{generating ? 'btn-disabled' : ''}}" bindtap="generateResume">{{generating ? 'AI 正在撰写简历…' : '✨ 生成定制简历'}}</view>
+      <view class="gen-tips">
+        <text class="gen-tip" bindtap="goSkills">技能或项目有更新？去完善档案 ›</text>
+      </view>
+    </view>
+
+    <view class="row between section-h">
+      <view class="row"><view class="section-dot"></view><text>我的简历（{{resumes.length}}）</text></view>
+    </view>
+
+    <view wx:if="{{resumes.length}}">
+      <view class="res-card" wx:for="{{resumes}}" wx:key="id">
+        <view class="row between">
+          <view class="grow" data-id="{{item.id}}" bindtap="openResume">
+            <text class="res-title">{{item.title}}</text>
+            <text class="res-meta">更新于 {{item.date}}{{item.jobTitle ? ' · 针对 ' + item.jobTitle : ''}}</text>
+          </view>
+          <text class="chip chip-brand res-tag" wx:if="{{item.enhanced}}">AI 润色</text>
+          <text class="chip chip-good res-tag" wx:else>A4 一页</text>
+        </view>
+        <view class="row res-actions">
+          <view class="btn btn-sm btn-primary" data-id="{{item.id}}" bindtap="openResume">预览 / 导出</view>
+          <view class="btn btn-sm btn-plain ml16" data-id="{{item.id}}" data-edit="1" bindtap="openResume">编辑</view>
+          <view class="btn btn-sm btn-danger ml16" data-id="{{item.id}}" bindtap="deleteResume">删除</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text class="empty-emoji">📄</text>
+      <text>还没有简历，选择目标岗位后点击上方按钮生成第一份简历</text>
+    </view>
+  </block>
+
+  <!-- 教师 / 企业端：全部简历 -->
+  <block wx:else>
+    <view class="card">
+      <view class="card-hd">
+        <view>
+          <text class="card-title">学生简历库</text>
+          <text class="muted small block mt8">共 {{resumes.length}} 份简历，可在人才推荐中按岗位批量生成定制简历</text>
+        </view>
+      </view>
+      <view class="btn btn-primary" bindtap="goTalent">进入人才推荐 · 智能匹配学生</view>
+    </view>
+
+    <view wx:if="{{resumes.length}}">
+      <view class="res-card" wx:for="{{resumes}}" wx:key="id">
+        <view class="row between">
+          <view class="grow" data-id="{{item.id}}" bindtap="openResume">
+            <text class="res-title">{{item.userName}} · {{item.title}}</text>
+            <text class="res-meta">更新于 {{item.date}}</text>
+          </view>
+          <text class="chip chip-brand res-tag">查看</text>
+        </view>
+        <view class="row res-actions">
+          <view class="btn btn-sm btn-primary" data-id="{{item.id}}" bindtap="openResume">预览 / 复制</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text class="empty-emoji">📄</text>
+      <text>学生还没有生成简历，可先在人才推荐中为学生一键生成</text>
+    </view>
+  </block>
+</view>

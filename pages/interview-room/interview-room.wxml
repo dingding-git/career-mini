@@ -1,0 +1,176 @@
+<!-- ================= 准备题目 ================= -->
+<view class="preparing" wx:if="{{preparing}}">
+  <view class="prep-avatar">AI</view>
+  <text class="prep-title">AI 面试官正在准备题目…</text>
+  <text class="prep-sub">{{job.title}} · {{roundText}}</text>
+  <text class="prep-tip">正在结合岗位要求与你的简历生成个性化问题，通常需要几秒钟</text>
+</view>
+
+<!-- ================= 文字面试 ================= -->
+<view class="room-text" wx:if="{{ready && isText}}">
+  <view class="t-head">
+    <view class="row between">
+      <view class="grow">
+        <text class="t-job">{{job.title}}</text>
+        <text class="t-sub">{{roundText}} · 第 {{progressText}} 题</text>
+      </view>
+      <view class="t-end" bindtap="hangup">结束</view>
+    </view>
+    <view class="progress-track mt16">
+      <view class="progress-fill" style="width: {{progressPct}}%;"></view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="chat-scroll" scroll-top="{{scrollTop}}" scroll-with-animation>
+    <view class="chat-list">
+      <view wx:for="{{chat}}" wx:key="id" class="msg {{item.role === 'ai' ? 'msg-ai' : 'msg-me'}}">
+        <view class="msg-avatar">{{item.role === 'ai' ? 'AI' : '我'}}</view>
+        <view class="msg-bubble">
+          <text class="msg-type" wx:if="{{item.type}}">{{item.type}}</text>
+          <text class="msg-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="t-input-area">
+    <block wx:if="{{!showFeedback}}">
+      <view class="q-tip" wx:if="{{currentQ.tip}}">💡 {{currentQ.tip}}</view>
+      <textarea class="t-textarea" placeholder="输入你的回答，建议用 STAR 法则分点作答…" bindinput="onAnswerInput" bindblur="onAnswerBlur" maxlength="1000" auto-height></textarea>
+      <view class="row between mt16">
+        <text class="muted small">{{typeLabel}}</text>
+        <view class="btn btn-primary btn-sm t-submit" bindtap="submitAnswer">{{submitting ? 'AI 点评中…' : '提交回答'}}</view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="fb-inline">
+        <view class="row between">
+          <text class="fb-title">AI 点评</text>
+          <view class="fb-score"><text class="fb-score-num">{{lastEval.score}}</text><text class="fb-score-unit">分</text></view>
+        </view>
+        <view class="fb-row" wx:if="{{lastEval.strengths.length}}">
+          <text class="fb-tag fb-good">亮点</text>
+          <text class="fb-text">{{lastEval.strengths[0]}}</text>
+        </view>
+        <view class="fb-row" wx:if="{{lastEval.weaknesses.length}}">
+          <text class="fb-tag fb-warn">改进</text>
+          <text class="fb-text">{{lastEval.weaknesses[0]}}</text>
+        </view>
+        <view class="fb-suggest">建议：{{lastEval.suggestion}}</view>
+        <view class="btn btn-primary mt16" bindtap="nextQuestion">{{currentIndex + 1 >= total ? '生成面试报告' : '下一题'}}</view>
+      </view>
+    </block>
+  </view>
+</view>
+
+<!-- ================= 电话面试 ================= -->
+<view class="call-page" wx:if="{{ready && isVoice}}">
+  <view class="call-glow"></view>
+  <view class="call-top">
+    <text class="call-time">{{callTime}}</text>
+    <text class="call-round">{{roundText}} · {{progressText}}</text>
+    <text class="call-end" bindtap="hangup">结束</text>
+  </view>
+
+  <view class="call-main">
+    <view class="call-avatar">AI</view>
+    <text class="call-name">AI 面试官</text>
+    <text class="call-status">{{recording ? '正在聆听你的回答…' : (showFeedback ? '点评已生成，请查看' : '正在向你提问')}}</text>
+
+    <view class="call-wave" wx:if="{{recording}}">
+      <view class="wave-bar wb-{{item}}" wx:for="{{waveBars}}" wx:key="*this"></view>
+    </view>
+
+    <view class="call-question">
+      <text class="call-q-type">{{typeLabel}}</text>
+      <text class="call-q-text">{{currentQ.text}}</text>
+    </view>
+  </view>
+
+  <view class="call-panel" wx:if="{{!showFeedback}}">
+    <view class="rec-row">
+      <view class="rec-btn {{recording ? 'rec-on' : ''}}" bindtap="toggleRecord">
+        <view class="rec-dot"></view>
+        <text class="rec-label">{{recording ? '结束录音 ' + recordTime : (recorded ? '重新录音' : '点击开始录音')}}</text>
+      </view>
+      <text class="rec-state">{{recorded ? '已录制 ' + recordTime : '语音作答 · 本地录音'}}</text>
+    </view>
+    <textarea class="call-input" placeholder="作答要点（可选，补充后 AI 评分更精准）" bindinput="onAnswerInput" bindblur="onAnswerBlur" maxlength="600"></textarea>
+    <view class="btn call-submit" bindtap="submitAnswer">{{submitting ? 'AI 点评中…' : '提交回答'}}</view>
+  </view>
+
+  <view class="call-panel call-feedback" wx:if="{{showFeedback}}">
+    <view class="row between">
+      <text class="fb-title">AI 点评</text>
+      <view class="fb-score"><text class="fb-score-num">{{lastEval.score}}</text><text class="fb-score-unit">分</text></view>
+    </view>
+    <view class="fb-row" wx:if="{{lastEval.strengths.length}}">
+      <text class="fb-tag fb-good">亮点</text>
+      <text class="fb-text">{{lastEval.strengths[0]}}</text>
+    </view>
+    <view class="fb-row" wx:if="{{lastEval.weaknesses.length}}">
+      <text class="fb-tag fb-warn">改进</text>
+      <text class="fb-text">{{lastEval.weaknesses[0]}}</text>
+    </view>
+    <view class="fb-suggest">建议：{{lastEval.suggestion}}</view>
+    <view class="btn call-next mt16" bindtap="nextQuestion">{{currentIndex + 1 >= total ? '生成面试报告' : '下一题'}}</view>
+  </view>
+</view>
+
+<!-- ================= 视频面试 ================= -->
+<view class="video-page" wx:if="{{ready && isVideo}}">
+  <view class="video-stage">
+    <camera wx:if="{{!cameraError}}" class="cam" device-position="front" flash="off" resolution="medium" binderror="onCameraError"></camera>
+    <view wx:else class="cam-fallback">
+      <text class="cam-fallback-icon">📹</text>
+      <text class="cam-fallback-text">摄像头未授权或不可用</text>
+      <text class="cam-fallback-sub">已切换为模拟视频面试，可继续完成作答</text>
+    </view>
+    <cover-view class="cam-top">
+      <cover-view class="cam-pill">● 视频面试中 {{callTime}}</cover-view>
+      <cover-view class="cam-end" bindtap="hangup">结束</cover-view>
+    </cover-view>
+    <cover-view class="cam-info">AI 面试官 · {{roundText}} · {{progressText}}</cover-view>
+  </view>
+
+  <view class="video-panel">
+    <scroll-view scroll-y class="video-scroll">
+      <view class="video-q-card">
+        <text class="video-q-type">{{typeLabel}}</text>
+        <text class="video-q-text">{{currentQ.text}}</text>
+      </view>
+
+      <block wx:if="{{!showFeedback}}">
+        <view class="rec-row">
+          <view class="rec-btn {{recording ? 'rec-on' : ''}}" bindtap="toggleRecord">
+            <view class="rec-dot"></view>
+            <text class="rec-label">{{recording ? '结束录音 ' + recordTime : (recorded ? '重新录音' : '点击开始录音')}}</text>
+          </view>
+          <text class="rec-state-dark">{{recorded ? '已录制 ' + recordTime : '语音作答 · 本地录音'}}</text>
+        </view>
+        <textarea class="video-input" placeholder="作答要点（可选，补充后 AI 评分更精准）" bindinput="onAnswerInput" bindblur="onAnswerBlur" maxlength="600"></textarea>
+        <view class="btn call-submit mt16" bindtap="submitAnswer">{{submitting ? 'AI 点评中…' : '提交回答'}}</view>
+      </block>
+
+      <block wx:else>
+        <view class="video-feedback">
+          <view class="row between">
+            <text class="fb-title">AI 点评</text>
+            <view class="fb-score"><text class="fb-score-num">{{lastEval.score}}</text><text class="fb-score-unit">分</text></view>
+          </view>
+          <view class="fb-row" wx:if="{{lastEval.strengths.length}}">
+            <text class="fb-tag fb-good">亮点</text>
+            <text class="fb-text">{{lastEval.strengths[0]}}</text>
+          </view>
+          <view class="fb-row" wx:if="{{lastEval.weaknesses.length}}">
+            <text class="fb-tag fb-warn">改进</text>
+            <text class="fb-text">{{lastEval.weaknesses[0]}}</text>
+          </view>
+          <view class="fb-suggest">建议：{{lastEval.suggestion}}</view>
+          <view class="btn call-next mt16" bindtap="nextQuestion">{{currentIndex + 1 >= total ? '生成面试报告' : '下一题'}}</view>
+        </view>
+      </block>
+      <view class="video-bottom-space"></view>
+    </scroll-view>
+  </view>
+</view>

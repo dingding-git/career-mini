@@ -1,0 +1,101 @@
+.gen-card {
+    background: linear-gradient(150deg, #4f46e5 0%, #6d4bea 55%, #8b5cf6 100%);
+    border-radius: 32rpx;
+    padding: 34rpx 32rpx;
+    color: #ffffff;
+    margin-bottom: 28rpx;
+    box-shadow: 0 16rpx 36rpx rgba(79, 70, 229, 0.25);
+}
+
+.gen-title {
+    display: block;
+    font-size: 38rpx;
+    font-weight: 800;
+}
+
+.gen-sub {
+    display: block;
+    font-size: 24rpx;
+    opacity: 0.88;
+    line-height: 1.7;
+    margin-top: 12rpx;
+}
+
+.gen-picker {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 22rpx;
+    padding: 20rpx 24rpx;
+    margin-top: 26rpx;
+}
+
+.gen-pick-label {
+    display: block;
+    font-size: 21rpx;
+    opacity: 0.78;
+}
+
+.gen-pick-value {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    margin-top: 4rpx;
+}
+
+.gen-pick-arrow {
+    font-size: 24rpx;
+    opacity: 0.85;
+}
+
+.gen-btn {
+    background: #ffffff;
+    color: #4f46e5;
+    margin-top: 24rpx;
+    box-shadow: none;
+}
+
+.gen-tips {
+    margin-top: 18rpx;
+    text-align: center;
+}
+
+.gen-tip {
+    font-size: 23rpx;
+    opacity: 0.86;
+}
+
+.res-card {
+    background: #ffffff;
+    border-radius: 26rpx;
+    padding: 28rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 8rpx 24rpx rgba(24, 32, 64, 0.05);
+}
+
+.res-title {
+    display: block;
+    font-size: 31rpx;
+    font-weight: 700;
+    color: #151a2d;
+}
+
+.res-meta {
+    display: block;
+    font-size: 23rpx;
+    color: #8a90a2;
+    margin-top: 10rpx;
+}
+
+.res-tag {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.res-actions {
+    margin-top: 24rpx;
+    padding-top: 22rpx;
+    border-top: 2rpx solid #f3f4f9;
+}
+
+.ml16 {
+    margin-left: 16rpx;
+}

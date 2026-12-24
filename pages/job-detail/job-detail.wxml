@@ -1,0 +1,124 @@
+<view class="page" wx:if="{{job}}">
+  <view class="head-card">
+    <view class="row between">
+      <view class="grow">
+        <view class="row">
+          <text class="head-title">{{job.title}}</text>
+          <text class="chip chip-brand head-type">{{job.type}}</text>
+        </view>
+        <text class="head-sub">{{job.company}} · {{job.city}}</text>
+        <text class="head-salary">{{job.salary}}</text>
+      </view>
+      <view class="score-ring score-{{match.cls}}" wx:if="{{isStudent && match}}">
+        <text class="ring-num">{{match.score}}</text>
+        <text class="ring-label">{{match.level}}</text>
+      </view>
+    </view>
+    <view class="row between mt24 head-foot">
+      <text class="muted small">{{job.creatorName}} 录入 · {{job.direction}} · 门槛{{job.level}}</text>
+    </view>
+    <view class="row wrap mt16" wx:if="{{isTarget}}">
+      <text class="chip chip-good">✓ 当前目标岗位</text>
+    </view>
+  </view>
+
+  <!-- 学生操作区 -->
+  <view class="card action-card" wx:if="{{isStudent}}">
+    <view class="row between" wx:if="{{match}}">
+      <view class="grow">
+        <text class="action-title">人岗匹配分析</text>
+        <text class="muted small block mt8">已具备 {{match.matchedCount}}/{{match.total}} 项要求技能</text>
+      </view>
+      <view class="btn btn-sm {{isTarget ? 'btn-plain' : 'btn-primary'}}" bindtap="setTarget">{{isTarget ? '已设为目标' : '设为目标岗位'}}</view>
+    </view>
+    <view class="reason-list mt16" wx:if="{{match}}">
+      <text class="reason-item" wx:for="{{match.reasons}}" wx:key="*this">· {{item}}</text>
+    </view>
+    <view class="row wrap mt16" wx:if="{{match.missing.length}}">
+      <text class="reason-tag">缺失：</text>
+      <text class="chip chip-danger" wx:for="{{match.missing}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="row wrap" wx:if="{{match.weak.length}}">
+      <text class="reason-tag">待提升：</text>
+      <text class="chip chip-warn" wx:for="{{match.weak}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="action-grid mt24">
+      <view class="action-btn ab-1" bindtap="goResume">
+        <text class="ab-icon">📄</text>
+        <text class="ab-name">生成针对性简历</text>
+      </view>
+      <view class="action-btn ab-2" bindtap="goInterview">
+        <text class="ab-icon">🎙️</text>
+        <text class="ab-name">开始模拟面试</text>
+      </view>
+      <view class="action-btn ab-3" bindtap="goGrowth">
+        <text class="ab-icon">🚀</text>
+        <text class="ab-name">能力差距与路径</text>
+      </view>
+    </view>
+    <view class="row between mt24">
+      <text class="muted small">{{canDelete ? '这是你录入的岗位，可随时删除' : '不想看到这个岗位？'}}</text>
+      <text class="del-link" bindtap="removeJob">{{canDelete ? '删除该岗位' : '从我的列表移除'}}</text>
+    </view>
+  </view>
+
+  <!-- 教师 / 企业操作区 -->
+  <view class="card" wx:if="{{!isStudent}}">
+    <view class="card-hd">
+      <text class="card-title">招聘方操作</text>
+      <text class="muted small">匹配 {{job.skills.length}} 项技能要求</text>
+    </view>
+    <view class="btn btn-primary" bindtap="goTalent">查看推荐学生并生成定制简历</view>
+    <view class="btn btn-danger mt16" wx:if="{{canDelete}}" bindtap="removeJob">删除该岗位</view>
+  </view>
+
+  <!-- AI 技能解析 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">AI 岗位技能解析</text>
+      <text class="chip chip-brand ai-chip">AI 生成</text>
+    </view>
+    <view class="ai-summary">{{job.summary}}</view>
+    <view class="skill-list mt24">
+      <view class="skill-row" wx:for="{{skillRows}}" wx:key="name">
+        <view class="grow">
+          <text class="skill-name">{{item.name}}</text>
+          <text class="chip weight-{{item.weight}} skill-weight">{{item.weightText}}</text>
+        </view>
+        <text class="skill-status status-{{item.cls}}" wx:if="{{item.statusText}}">{{item.statusText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 岗位职责 -->
+  <view class="card" wx:if="{{job.responsibilities.length}}">
+    <view class="card-title mb16">岗位职责（AI 摘要）</view>
+    <view class="resp-item" wx:for="{{job.responsibilities}}" wx:key="*this">
+      <text class="resp-dot">{{index + 1}}</text>
+      <text class="resp-text">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 面试高频考点 -->
+  <view class="card" wx:if="{{topics.length}}">
+    <view class="card-hd">
+      <text class="card-title">面试高频考点</text>
+      <text class="muted small">基于岗位技能预测</text>
+    </view>
+    <view class="topic-item" wx:for="{{topics}}" wx:key="skill">
+      <text class="chip chip-brand">{{item.skill}}</text>
+      <text class="topic-q">{{item.question}}</text>
+    </view>
+  </view>
+
+  <!-- 岗位原文 -->
+  <view class="card">
+    <view class="card-title mb16">岗位描述原文</view>
+    <text class="jd-text">{{job.jd}}</text>
+  </view>
+</view>
+
+<view class="empty" wx:if="{{notFound}}">
+  <text class="empty-emoji">📭</text>
+  <text>岗位不存在或已被删除</text>
+</view>

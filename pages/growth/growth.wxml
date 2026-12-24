@@ -1,0 +1,115 @@
+<view class="page">
+  <view class="card picker-card">
+    <text class="field-label">选择目标岗位</text>
+    <picker range="{{jobOptions}}" range-key="title" value="{{pickerIndex}}" bindchange="onJobChange">
+      <view class="picker-box">
+        <text>{{jobOptions[pickerIndex].title}} · {{jobOptions[pickerIndex].company}}</text>
+        <text class="muted">切换 ⌄</text>
+      </view>
+    </picker>
+    <view class="row between mt16">
+      <text class="muted small">系统将该岗位的技能要求与你的技能档案逐项对标</text>
+      <text class="link" wx:if="{{view && !isTarget}}" bindtap="setTarget">设为目标 ›</text>
+    </view>
+  </view>
+
+  <block wx:if="{{view}}">
+    <!-- 匹配总览 -->
+    <view class="match-card">
+      <view class="row between">
+        <view class="grow">
+          <text class="m-label">人岗匹配度</text>
+          <view class="row m-score-row">
+            <text class="m-score">{{view.score}}</text>
+            <text class="m-unit">%</text>
+            <text class="m-level">{{view.level}}</text>
+          </view>
+          <text class="m-sub">已具备 {{view.matchedCount}}/{{view.total}} 项要求技能</text>
+        </view>
+        <view class="m-circle">
+          <text class="m-circle-num">{{view.matchedCount}}</text>
+          <text class="m-circle-label">/ {{view.total}} 项</text>
+        </view>
+      </view>
+      <view class="m-track">
+        <view class="m-fill" style="width: {{view.score}}%;"></view>
+      </view>
+      <view class="m-matched" wx:if="{{view.topMatched.length}}">
+        <text class="m-matched-label">已具备优势：</text>
+        <text class="m-matched-chip" wx:for="{{view.topMatched}}" wx:key="name">{{item.name}} · {{item.levelText}}</text>
+      </view>
+    </view>
+
+    <!-- 差距清单 -->
+    <view class="row between section-h">
+      <view class="row"><view class="section-dot"></view><text>能力差距清单</text></view>
+      <text class="muted small">{{view.items.length}} 项待补齐</text>
+    </view>
+
+    <view wx:if="{{view.items.length}}">
+      <view class="gap-card" wx:for="{{view.items}}" wx:key="name">
+        <view class="row between">
+          <view class="row grow">
+            <text class="gap-name">{{item.name}}</text>
+            <text class="chip gap-status status-{{item.cls}}">{{item.status}}</text>
+          </view>
+          <text class="gap-priority priority-{{item.cls}}">{{item.priority}}优先级</text>
+        </view>
+        <text class="gap-level">当前：{{item.levelText}} → 岗位要求：{{item.needText}}</text>
+        <view class="gap-action">
+          <text class="gap-action-label">建议行动</text>
+          <text class="gap-action-text">{{item.action}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="card ok-card" wx:else>
+      <text class="ok-title">🎉 核心技能已全部覆盖</text>
+      <text class="ok-desc">你的技能水平已达到该岗位的主要要求。接下来重点是打磨项目案例、优化简历表达，并通过模拟面试把优势讲清楚。</text>
+    </view>
+
+    <!-- 四周提升计划 -->
+    <view class="row between section-h">
+      <view class="row"><view class="section-dot"></view><text>四周提升计划</text></view>
+      <text class="muted small">按周推进</text>
+    </view>
+    <view class="card plan-card">
+      <view class="plan-item" wx:for="{{view.weeks}}" wx:key="week">
+        <view class="plan-left">
+          <view class="plan-dot">{{index + 1}}</view>
+          <view class="plan-line" wx:if="{{index < view.weeks.length - 1}}"></view>
+        </view>
+        <view class="plan-body">
+          <view class="row">
+            <text class="plan-week">{{item.week}}</text>
+            <text class="plan-title">{{item.title}}</text>
+          </view>
+          <text class="plan-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 项目建议 -->
+    <view class="card tip-card">
+      <view class="card-hd">
+        <text class="card-title">项目补强建议</text>
+        <text class="chip chip-brand ai-chip">AI 生成</text>
+      </view>
+      <text class="tip-text">{{view.projectTip}}</text>
+      <view class="row mt24">
+        <view class="btn btn-primary btn-sm grow" bindtap="goResume">生成针对性简历</view>
+        <view class="btn btn-plain btn-sm grow ml16" bindtap="goInterview">按该岗位模拟面试</view>
+      </view>
+    </view>
+
+    <view class="card update-tip">
+      <text class="update-title">已经学会新技能了？</text>
+      <text class="update-desc">在技能自评中更新等级或添加项目经历后，匹配度和成长计划会自动重新计算。</text>
+      <view class="btn btn-sm mt16" bindtap="goSkills">去更新我的技能档案</view>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{!view}}">
+    <text class="empty-emoji">🚀</text>
+    <text>暂无岗位数据，请先让老师或同学录入岗位需求</text>
+  </view>
+</view>

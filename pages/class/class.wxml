@@ -1,0 +1,125 @@
+<view class="page">
+  <view class="board-hero">
+    <view class="row between">
+      <view>
+        <text class="bh-title">班级学情看板</text>
+        <text class="bh-sub">AI 汇总全班能力画像与岗位需求，辅助精准育人</text>
+      </view>
+      <view class="bh-copy" bindtap="copyBrief">复制简报</view>
+    </view>
+    <view class="bh-stats">
+      <view class="bh-stat">
+        <text class="bh-num">{{stats.students}}</text>
+        <text class="bh-label">班级学生</text>
+      </view>
+      <view class="bh-stat">
+        <text class="bh-num">{{stats.avgMatch}}%</text>
+        <text class="bh-label">平均匹配度</text>
+      </view>
+      <view class="bh-stat">
+        <text class="bh-num">{{stats.resumes}}</text>
+        <text class="bh-label">学生简历</text>
+      </view>
+      <view class="bh-stat">
+        <text class="bh-num">{{stats.interviews}}</text>
+        <text class="bh-label">模拟面试</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技能缺口 -->
+  <view class="card">
+    <view class="card-hd">
+      <view>
+        <text class="card-title">企业需求 vs 学生能力缺口</text>
+        <text class="muted small block mt8">统计每位学生目标岗位中「尚未掌握」的技能</text>
+      </view>
+    </view>
+    <view wx:if="{{topGaps.length}}">
+      <view class="gap-row" wx:for="{{topGaps}}" wx:key="name">
+        <text class="gap-name">{{item.name}}</text>
+        <view class="gap-bar">
+          <view class="gap-fill" style="width: {{item.pct}}%;"></view>
+        </view>
+        <text class="gap-count">{{item.count}} 人</text>
+      </view>
+      <view class="teach-tip">教学建议：缺口人数最多的技能可作为课程案例、实训项目或班会的重点内容；部分技能可通过组织竞赛、开源项目实战补齐。</view>
+    </view>
+    <view class="empty" wx:else>
+      <text>学生尚未设定目标岗位，暂无缺口数据</text>
+    </view>
+  </view>
+
+  <!-- 想学技能 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">学生自主想学技能热度</text>
+      <text class="muted small">来自学生技能自评</text>
+    </view>
+    <view class="row wrap" wx:if="{{wantTop.length}}">
+      <text class="want-tag" wx:for="{{wantTop}}" wx:key="name">{{item.name}} · {{item.count}}人</text>
+    </view>
+    <view class="empty" wx:else>
+      <text>学生还没有添加想学技能</text>
+    </view>
+  </view>
+
+  <!-- 学生画像 -->
+  <view class="row between section-h">
+    <view class="row"><view class="section-dot"></view><text>学生能力画像</text></view>
+    <text class="link" bindtap="goTalent">按岗位推荐人才 ›</text>
+  </view>
+
+  <scroll-view scroll-x class="grade-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="grade-row">
+      <view class="grade-item {{gradeFilter === item ? 'grade-on' : ''}}" wx:for="{{gradeFilters}}" wx:key="*this" data-grade="{{item}}" bindtap="pickGrade">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{rows.length}}">
+    <view class="stu-card" wx:for="{{rows}}" wx:key="id">
+      <view class="row between">
+        <view class="row grow">
+          <view class="avatar stu-avatar">{{item.avatar}}</view>
+          <view class="grow ml16">
+            <text class="stu-name">{{item.name}}</text>
+            <text class="stu-sub">{{item.gradeMajor}} · 目标：{{item.targetTitle}}</text>
+          </view>
+        </view>
+        <view class="score-box score-{{item.cls}}" wx:if="{{item.hasScore}}">
+          <text class="score-box-num">{{item.score}}</text>
+          <text class="score-box-label">{{item.level}}</text>
+        </view>
+        <text class="chip" wx:else>探索中</text>
+      </view>
+
+      <view class="stu-block" wx:if="{{item.skills.length}}">
+        <text class="stu-block-label">优势技能</text>
+        <view class="row wrap">
+          <text class="chip chip-brand" wx:for="{{item.skills}}" wx:for-item="sk" wx:key="name">{{sk.name}} · {{sk.levelText}}</text>
+        </view>
+      </view>
+      <view class="stu-block" wx:if="{{item.missing.length}}">
+        <text class="stu-block-label">岗位缺口</text>
+        <view class="row wrap">
+          <text class="chip chip-warn" wx:for="{{item.missing}}" wx:for-item="sk" wx:key="*this">{{sk}}</text>
+        </view>
+      </view>
+      <view class="stu-block" wx:if="{{item.wants.length}}">
+        <text class="stu-block-label">想学技能</text>
+        <view class="row wrap">
+          <text class="chip" wx:for="{{item.wants}}" wx:for-item="sk" wx:key="*this">{{sk}}</text>
+        </view>
+      </view>
+
+      <view class="stu-foot">
+        <text class="stu-foot-item">📄 简历 {{item.resumeCount}} 份</text>
+        <text class="stu-foot-item">🎙️ 模拟面试 {{item.interviewCount}} 次{{item.bestInterview ? ' · 最高 ' + item.bestInterview + ' 分' : ''}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <text class="empty-emoji">👥</text>
+    <text>该筛选条件下暂无学生</text>
+  </view>
+</view>

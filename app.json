@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/jobs/jobs",
+    "pages/job-detail/job-detail",
+    "pages/job-add/job-add",
+    "pages/skills/skills",
+    "pages/resume/resume",
+    "pages/resume-view/resume-view",
+    "pages/interview/interview",
+    "pages/interview-room/interview-room",
+    "pages/interview-report/interview-report",
+    "pages/growth/growth",
+    "pages/class/class",
+    "pages/talent/talent",
+    "pages/me/me"
+  ],
+  "window": {
+    "navigationBarTitleText": "职途AI",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f6fb",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a90a2",
+    "selectedColor": "#4f46e5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/jobs/jobs",
+        "text": "岗位"
+      },
+      {
+        "pagePath": "pages/interview/interview",
+        "text": "面试"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

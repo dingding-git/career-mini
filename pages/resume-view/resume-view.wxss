@@ -1,0 +1,235 @@
+.toolbar {
+    margin-bottom: 18rpx;
+}
+
+.tool-left {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.toolbar .chip {
+    margin-bottom: 8rpx;
+}
+
+.paper {
+    background: #ffffff;
+    border-radius: 12rpx;
+    padding: 46rpx 40rpx 52rpx;
+    box-shadow: 0 12rpx 40rpx rgba(24, 32, 64, 0.1);
+    border-top: 10rpx solid #4f46e5;
+    margin-bottom: 28rpx;
+}
+
+.paper-head {
+    padding-bottom: 28rpx;
+    border-bottom: 3rpx solid #1f2333;
+}
+
+.p-name {
+    display: block;
+    font-size: 48rpx;
+    font-weight: 800;
+    color: #151a2d;
+    letter-spacing: 2rpx;
+}
+
+.p-intent {
+    display: block;
+    font-size: 25rpx;
+    color: #4f46e5;
+    font-weight: 600;
+    margin-top: 10rpx;
+}
+
+.p-contact {
+    text-align: right;
+    flex-shrink: 0;
+    margin-left: 16rpx;
+}
+
+.p-contact-line {
+    display: block;
+    font-size: 22rpx;
+    color: #6b7280;
+    line-height: 1.7;
+}
+
+.p-section {
+    margin-top: 30rpx;
+}
+
+.p-sec-title {
+    display: block;
+    font-size: 27rpx;
+    font-weight: 800;
+    color: #1f2333;
+    padding-left: 16rpx;
+    border-left: 8rpx solid #4f46e5;
+    line-height: 1.25;
+    margin-bottom: 16rpx;
+}
+
+.p-edu {
+    font-size: 25rpx;
+    color: #374151;
+    line-height: 1.7;
+}
+
+.p-skill-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.p-skill {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    padding: 8rpx 0;
+}
+
+.p-skill-dot {
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+    background: #7c3aed;
+    margin-right: 12rpx;
+    flex-shrink: 0;
+}
+
+.p-skill-name {
+    font-size: 24rpx;
+    color: #1f2333;
+    font-weight: 600;
+}
+
+.p-skill-level {
+    font-size: 21rpx;
+    color: #8a90a2;
+    margin-left: 10rpx;
+}
+
+.p-proj {
+    margin-bottom: 22rpx;
+}
+
+.p-proj:last-child {
+    margin-bottom: 0;
+}
+
+.p-proj-name {
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #151a2d;
+}
+
+.p-proj-meta {
+    font-size: 21rpx;
+    color: #8a90a2;
+    flex-shrink: 0;
+    margin-left: 12rpx;
+}
+
+.p-point {
+    display: flex;
+    margin-top: 10rpx;
+}
+
+.p-point-dot {
+    color: #4f46e5;
+    font-size: 24rpx;
+    margin-right: 12rpx;
+    line-height: 1.65;
+}
+
+.p-point-text {
+    flex: 1;
+    font-size: 24rpx;
+    color: #374151;
+    line-height: 1.65;
+}
+
+.p-awards, .p-summary {
+    font-size: 24rpx;
+    color: #374151;
+    line-height: 1.75;
+}
+
+.action-bar {
+    display: flex;
+    align-items: center;
+}
+
+.action-bar .btn {
+    font-size: 28rpx;
+}
+
+.ml16 {
+    margin-left: 16rpx;
+}
+
+.action-row2 {
+    text-align: center;
+    margin-top: 20rpx;
+}
+
+.regenerate {
+    font-size: 24rpx;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.edit-skill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: #eef0ff;
+    color: #4f46e5;
+    font-size: 24rpx;
+    margin: 0 12rpx 12rpx 0;
+}
+
+.edit-skill-del {
+    margin-left: 10rpx;
+    font-size: 28rpx;
+}
+
+.add-back-chip {
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: #f2f3f9;
+    color: #555c70;
+    font-size: 24rpx;
+    margin: 0 12rpx 12rpx 0;
+}
+
+.edit-proj {
+    background: #f7f8fc;
+    border-radius: 20rpx;
+    padding: 22rpx;
+    margin-bottom: 16rpx;
+}
+
+.edit-toggle {
+    font-size: 23rpx;
+    padding: 6rpx 18rpx;
+    border-radius: 999rpx;
+    background: #e9ebf3;
+    color: #6b7280;
+}
+
+.edit-toggle.on {
+    background: #e6f8f0;
+    color: #0e9f6e;
+}
+
+.edit-proj-area {
+    min-height: 120rpx;
+    margin-top: 14rpx;
+    font-size: 25rpx;
+}
+
+.edit-actions {
+    margin-top: 8rpx;
+    padding-bottom: 40rpx;
+}

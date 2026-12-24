@@ -1,0 +1,94 @@
+<view class="page">
+  <!-- 学生：面试设置 -->
+  <block wx:if="{{isStudent}}">
+    <view class="setup-card">
+      <text class="setup-title">AI 模拟面试</text>
+      <text class="setup-sub">AI 面试官会根据你的简历和目标岗位出题，包含专业深度题、项目题和综合素质题，作答后即时评分并给出改进建议。</text>
+
+      <view class="step-block">
+        <text class="step-label">① 选择面试岗位</text>
+        <picker range="{{jobOptions}}" range-key="title" value="{{pickerIndex}}" bindchange="onJobChange">
+          <view class="setup-picker">
+            <view class="grow">
+              <text class="sp-title">{{jobOptions[pickerIndex].title}}</text>
+              <text class="sp-sub">{{jobOptions[pickerIndex].company}}</text>
+            </view>
+            <text class="sp-arrow">切换 ⌄</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="step-block">
+        <text class="step-label">② 选择面试轮次</text>
+        <view class="round-row">
+          <view class="round-item {{round === 1 ? 'round-on' : ''}}" data-round="1" bindtap="pickRound">
+            <text class="round-name">一面 · 专业面</text>
+            <text class="round-desc">专业基础 + 项目深挖 + 场景题</text>
+          </view>
+          <view class="round-item {{round === 2 ? 'round-on' : ''}}" data-round="2" bindtap="pickRound">
+            <text class="round-name">二面 · 综合面</text>
+            <text class="round-desc">职业规划 + 行为面试 + 压力面</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="step-block">
+        <text class="step-label">③ 选择面试形式</text>
+        <view class="mode-row">
+          <view class="mode-item {{mode === item.key ? 'mode-on' : ''}}" wx:for="{{modes}}" wx:key="key" data-mode="{{item.key}}" bindtap="pickMode">
+            <text class="mode-icon">{{item.icon}}</text>
+            <text class="mode-name">{{item.name}}</text>
+            <text class="mode-desc">{{item.desc}}</text>
+          </view>
+        </view>
+        <text class="mode-note" wx:if="{{mode !== 'text'}}">提示：{{mode === 'voice' ? '电话' : '视频'}}面试将本地录制你的作答音频，不会上传；语音内容不参与自动评分，请在作答区补充关键要点。</text>
+      </view>
+
+      <view class="btn start-btn" bindtap="startInterview">🎙️ 开始模拟面试</view>
+    </view>
+  </block>
+
+  <!-- 教师 / 企业：看学生面试情况 -->
+  <block wx:else>
+    <view class="card">
+      <view class="card-hd">
+        <view>
+          <text class="card-title">学生模拟面试记录</text>
+          <text class="muted small block mt8">共 {{histories.length}} 次面试记录，可查看每位学生的表现短板</text>
+        </view>
+      </view>
+      <view class="tips-dark">模拟面试是学生端核心功能。切换为学生账号即可体验完整的文字 / 电话 / 视频面试流程。</view>
+    </view>
+  </block>
+
+  <!-- 面试记录 -->
+  <view class="row between section-h">
+    <view class="row"><view class="section-dot"></view><text>{{isStudent ? '我的面试记录' : '全部面试记录'}}</text></view>
+    <text class="muted small">{{histories.length}} 次</text>
+  </view>
+
+  <view wx:if="{{histories.length}}">
+    <view class="his-card" wx:for="{{histories}}" wx:key="id" data-id="{{item.id}}" bindtap="openReport">
+      <view class="row between">
+        <view class="grow">
+          <text class="his-title">{{item.userName ? item.userName + ' · ' : ''}}{{item.jobTitle}}</text>
+          <text class="his-sub">{{item.roundText}} · {{item.modeText}}</text>
+          <text class="his-date">{{item.date}}</text>
+        </view>
+        <view class="score-box score-{{item.cls}}">
+          <text class="score-box-num">{{item.score}}</text>
+          <text class="score-box-label">{{item.level}}</text>
+        </view>
+      </view>
+      <view class="row between his-foot">
+        <text class="muted small">点击查看面试报告与改进建议</text>
+        <text class="his-link">查看报告 ›</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <text class="empty-emoji">🎙️</text>
+    <text class="empty-text">{{isStudent ? '还没有面试记录，选好岗位和形式后开始第一次模拟面试吧' : '还没有学生完成模拟面试，学生完成面试后记录会出现在这里'}}</text>
+    <view class="btn btn-sm btn-primary mt24" wx:if="{{!isStudent}}" bindtap="goJobs">查看岗位库</view>
+  </view>
+</view>

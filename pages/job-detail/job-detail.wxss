@@ -1,0 +1,251 @@
+.head-card {
+    background: linear-gradient(150deg, #ffffff 0%, #f4f2ff 100%);
+    border-radius: 32rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 12rpx 32rpx rgba(31, 36, 70, 0.08);
+}
+
+.head-title {
+    font-size: 38rpx;
+    font-weight: 800;
+    color: #151a2d;
+    margin-right: 14rpx;
+}
+
+.head-type {
+    margin: 0;
+    font-size: 20rpx;
+    padding: 2rpx 14rpx;
+}
+
+.head-sub {
+    display: block;
+    font-size: 26rpx;
+    color: #555c70;
+    margin-top: 12rpx;
+}
+
+.head-salary {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #e0532f;
+    margin-top: 8rpx;
+}
+
+.head-foot {
+    border-top: 2rpx solid #eceaf8;
+    padding-top: 18rpx;
+}
+
+.score-ring {
+    width: 136rpx;
+    height: 136rpx;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 20rpx;
+    border: 8rpx solid #eef0ff;
+    background: #f7f7ff;
+}
+
+.ring-num {
+    font-size: 46rpx;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #4f46e5;
+}
+
+.ring-label {
+    font-size: 20rpx;
+    color: #8a90a2;
+    margin-top: 4rpx;
+}
+
+.score-good .ring-num { color: #0e9f6e; }
+.score-good { border-color: #d9f4e8; background: #f3fcf8; }
+.score-brand .ring-num { color: #4f46e5; }
+.score-warn .ring-num { color: #d97706; }
+.score-warn { border-color: #fdeccd; background: #fffaf0; }
+.score-muted .ring-num { color: #8a90a2; }
+.score-muted { border-color: #eef0f6; background: #f8f9fc; }
+
+.action-card {
+    border: 2rpx solid #e9eaff;
+}
+
+.action-title {
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.reason-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.reason-item {
+    font-size: 24rpx;
+    color: #6b7280;
+    line-height: 1.7;
+}
+
+.reason-tag {
+    font-size: 24rpx;
+    color: #8a90a2;
+    margin-right: 8rpx;
+    line-height: 48rpx;
+}
+
+.action-grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.action-btn {
+    width: 31.5%;
+    border-radius: 22rpx;
+    padding: 22rpx 10rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.ab-1 { background: #eef0ff; }
+.ab-2 { background: #e6f8f0; }
+.ab-3 { background: #fff3e0; }
+
+.ab-icon {
+    font-size: 36rpx;
+    margin-bottom: 10rpx;
+}
+
+.ab-name {
+    font-size: 23rpx;
+    font-weight: 600;
+    color: #2f3446;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.ai-chip {
+    margin: 0;
+    padding: 4rpx 16rpx;
+    font-size: 20rpx;
+}
+
+.ai-summary {
+    background: linear-gradient(135deg, #f6f5ff, #f0f7ff);
+    border-radius: 20rpx;
+    padding: 24rpx;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #3d4460;
+    border-left: 6rpx solid #7c3aed;
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #f3f4f9;
+}
+
+.skill-row:last-child {
+    border-bottom: none;
+}
+
+.skill-name {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #151a2d;
+}
+
+.skill-weight {
+    margin-left: 12rpx;
+    padding: 2rpx 14rpx;
+    font-size: 20rpx;
+}
+
+.weight-3 { background: #feecec; color: #dc2626; }
+.weight-2 { background: #fff3e0; color: #d97706; }
+.weight-1 { background: #f1f3f9; color: #6b7280; }
+
+.skill-status {
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.status-good { color: #0e9f6e; }
+.status-warn { color: #d97706; }
+.status-danger { color: #dc2626; }
+
+.resp-item {
+    display: flex;
+    margin-bottom: 18rpx;
+}
+
+.resp-item:last-child {
+    margin-bottom: 0;
+}
+
+.resp-dot {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    background: #eef0ff;
+    color: #4f46e5;
+    font-size: 22rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 16rpx;
+    margin-top: 2rpx;
+}
+
+.resp-text {
+    flex: 1;
+    font-size: 26rpx;
+    color: #424a5e;
+    line-height: 1.65;
+}
+
+.topic-item {
+    background: #f7f8fc;
+    border-radius: 20rpx;
+    padding: 22rpx;
+    margin-bottom: 16rpx;
+}
+
+.topic-item:last-child {
+    margin-bottom: 0;
+}
+
+.topic-q {
+    display: block;
+    font-size: 26rpx;
+    color: #374151;
+    line-height: 1.65;
+    margin-top: 10rpx;
+}
+
+.jd-text {
+    font-size: 26rpx;
+    color: #555c70;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.del-link {
+    font-size: 24rpx;
+    color: #dc2626;
+    font-weight: 600;
+    padding: 6rpx 4rpx;
+}

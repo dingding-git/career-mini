@@ -1,0 +1,137 @@
+<view class="page" wx:if="{{resume && !editing}}">
+  <view class="toolbar">
+    <view class="tool-left">
+      <text class="chip chip-good">A4 · 一页</text>
+      <text class="chip chip-brand" wx:if="{{view.enhanced}}">大模型润色</text>
+      <text class="chip chip-brand" wx:if="{{view.jobTitle}}">针对「{{view.jobTitle}}」定制</text>
+    </view>
+  </view>
+
+  <!-- A4 纸张预览 -->
+  <view class="paper">
+    <view class="paper-head">
+      <view class="row between">
+        <view>
+          <text class="p-name">{{view.name}}</text>
+          <text class="p-intent">求职意向：{{view.intent}}</text>
+        </view>
+        <view class="p-contact">
+          <text class="p-contact-line" wx:if="{{view.contactText}}">{{view.contactText}}</text>
+          <text class="p-contact-line">更新于 {{view.date}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="p-section">
+      <text class="p-sec-title">教育背景</text>
+      <text class="p-edu">{{view.education}}</text>
+    </view>
+
+    <view class="p-section" wx:if="{{view.skills.length}}">
+      <text class="p-sec-title">专业技能</text>
+      <view class="p-skill-grid">
+        <view class="p-skill" wx:for="{{view.skills}}" wx:key="name">
+          <text class="p-skill-dot"></text>
+          <text class="p-skill-name">{{item.name}}</text>
+          <text class="p-skill-level">{{item.levelText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="p-section" wx:if="{{view.projects.length}}">
+      <text class="p-sec-title">项目经历</text>
+      <view class="p-proj" wx:for="{{view.projects}}" wx:key="id">
+        <view class="row between">
+          <text class="p-proj-name">{{item.name}}</text>
+          <text class="p-proj-meta">{{item.role}}{{item.period ? ' · ' + item.period : ''}}</text>
+        </view>
+        <view class="p-point" wx:for="{{item.points}}" wx:for-item="pt" wx:key="*this">
+          <text class="p-point-dot">•</text>
+          <text class="p-point-text">{{pt}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="p-section" wx:if="{{view.awards}}">
+      <text class="p-sec-title">荣誉奖项</text>
+      <text class="p-awards">{{view.awards}}</text>
+    </view>
+
+    <view class="p-section" wx:if="{{view.summary}}">
+      <text class="p-sec-title">个人总结</text>
+      <text class="p-summary">{{view.summary}}</text>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <view class="btn btn-primary grow" bindtap="copyText">复制简历文本（可粘贴到 Word）</view>
+    <view class="btn btn-plain ml16" wx:if="{{canEdit}}" bindtap="beginEdit">编辑</view>
+  </view>
+  <view class="action-row2" wx:if="{{canEdit}}">
+    <text class="regenerate" bindtap="regenerate">按最新档案重新生成简历</text>
+    <text class="muted small">· 简历内容可自由编辑，建议控制在一页 A4 内</text>
+  </view>
+</view>
+
+<!-- 编辑模式 -->
+<view class="page" wx:if="{{editing && editForm}}">
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">编辑简历</text>
+      <text class="muted small">保存后立即生效</text>
+    </view>
+
+    <view class="form-item">
+      <view class="field-label">求职意向</view>
+      <input class="input" value="{{editForm.intent}}" data-field="intent" bindinput="onEditInput" />
+    </view>
+
+    <view class="form-item">
+      <view class="field-label">个人总结</view>
+      <textarea class="textarea" value="{{editForm.summary}}" data-field="summary" bindinput="onEditInput" maxlength="240"></textarea>
+      <text class="muted small">建议 2-3 句话，突出与目标岗位最匹配的能力和经历</text>
+    </view>
+
+    <view class="form-item">
+      <view class="field-label">专业技能（{{editForm.skills.length}} 项）</view>
+      <view class="row wrap">
+        <view class="edit-skill" wx:for="{{editForm.skills}}" wx:key="name">
+          <text>{{item.name}} · {{item.levelText}}</text>
+          <text class="edit-skill-del" data-name="{{item.name}}" bindtap="removeEditSkill">×</text>
+        </view>
+      </view>
+      <view class="row wrap" wx:if="{{editForm.extra.length}}">
+        <text class="muted small" style="width:100%;margin-bottom:10rpx;">点击可加回（来自你的技能档案）：</text>
+        <text class="add-back-chip" wx:for="{{editForm.extra}}" wx:key="*this" data-name="{{item}}" bindtap="addEditSkill">＋ {{item}}</text>
+      </view>
+    </view>
+
+    <view class="form-item" wx:if="{{editForm.projects.length}}">
+      <view class="field-label">项目经历</view>
+      <view class="edit-proj" wx:for="{{editForm.projects}}" wx:key="id">
+        <view class="row between">
+          <text class="bold">{{item.name}}</text>
+          <text class="edit-toggle {{item.included ? 'on' : ''}}" data-index="{{index}}" bindtap="toggleProject">{{item.included ? '✓ 已包含' : '不包含'}}</text>
+        </view>
+        <text class="muted small block mt8">{{item.meta}}</text>
+        <textarea wx:if="{{item.included}}" class="textarea edit-proj-area" value="{{item.pointsText}}" data-index="{{index}}" bindinput="onProjectPoints" maxlength="300"></textarea>
+        <text class="muted small" wx:if="{{item.included}}">每行一条要点，建议 2 条以内</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="field-label">荣誉奖项（可留空）</view>
+      <textarea class="textarea" style="min-height:120rpx;" value="{{editForm.awards}}" data-field="awards" bindinput="onEditInput" maxlength="120"></textarea>
+    </view>
+  </view>
+
+  <view class="row edit-actions">
+    <view class="btn btn-plain grow" bindtap="cancelEdit">取消</view>
+    <view class="btn btn-primary grow ml16" bindtap="saveEdit">保存修改</view>
+  </view>
+</view>
+
+<view class="empty" wx:if="{{notFound}}">
+  <text class="empty-emoji">📄</text>
+  <text>简历不存在或已被删除</text>
+</view>

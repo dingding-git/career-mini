@@ -1,0 +1,649 @@
+/* ============ 通用 ============ */
+.mt16 { margin-top: 16rpx; }
+
+.preparing {
+    height: 100vh;
+    background: linear-gradient(170deg, #14172a 0%, #1f2440 45%, #2c2a5e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 60rpx;
+    color: #ffffff;
+}
+
+.prep-avatar {
+    width: 148rpx;
+    height: 148rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c5cff, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52rpx;
+    font-weight: 800;
+    letter-spacing: 2rpx;
+    box-shadow: 0 0 0 14rpx rgba(124, 92, 255, 0.16), 0 0 0 28rpx rgba(124, 92, 255, 0.07);
+    animation: prep-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes prep-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.85; }
+}
+
+.prep-title {
+    font-size: 34rpx;
+    font-weight: 700;
+    margin-top: 46rpx;
+}
+
+.prep-sub {
+    font-size: 25rpx;
+    opacity: 0.75;
+    margin-top: 14rpx;
+}
+
+.prep-tip {
+    font-size: 23rpx;
+    opacity: 0.55;
+    text-align: center;
+    line-height: 1.7;
+    margin-top: 26rpx;
+}
+
+.fb-inline, .video-feedback {
+    background: #ffffff;
+    border-radius: 26rpx;
+    padding: 26rpx;
+    border: 2rpx solid #e9e8ff;
+}
+
+.fb-title {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #151a2d;
+}
+
+.fb-score {
+    display: flex;
+    align-items: baseline;
+}
+
+.fb-score-num {
+    font-size: 46rpx;
+    font-weight: 800;
+    color: #4f46e5;
+    line-height: 1;
+}
+
+.fb-score-unit {
+    font-size: 22rpx;
+    color: #8a90a2;
+    margin-left: 4rpx;
+}
+
+.fb-row {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 16rpx;
+}
+
+.fb-tag {
+    flex-shrink: 0;
+    font-size: 21rpx;
+    padding: 4rpx 14rpx;
+    border-radius: 999rpx;
+    margin-right: 14rpx;
+    margin-top: 2rpx;
+}
+
+.fb-good { background: #e6f8f0; color: #0e9f6e; }
+.fb-warn { background: #fff3e0; color: #d97706; }
+
+.fb-text {
+    flex: 1;
+    font-size: 25rpx;
+    color: #424a5e;
+    line-height: 1.65;
+}
+
+.fb-suggest {
+    margin-top: 16rpx;
+    background: #f7f8fc;
+    border-radius: 16rpx;
+    padding: 18rpx 20rpx;
+    font-size: 24rpx;
+    color: #4b5563;
+    line-height: 1.65;
+}
+
+/* ============ 文字面试 ============ */
+.room-text {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f4f6fb;
+}
+
+.t-head {
+    background: #ffffff;
+    padding: 24rpx 28rpx 26rpx;
+    border-radius: 0 0 30rpx 30rpx;
+    box-shadow: 0 8rpx 24rpx rgba(24, 32, 64, 0.05);
+    flex-shrink: 0;
+}
+
+.t-job {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #151a2d;
+}
+
+.t-sub {
+    display: block;
+    font-size: 23rpx;
+    color: #8a90a2;
+    margin-top: 6rpx;
+}
+
+.t-end {
+    font-size: 24rpx;
+    color: #dc2626;
+    padding: 10rpx 24rpx;
+    border-radius: 999rpx;
+    background: #feecec;
+    flex-shrink: 0;
+}
+
+.chat-scroll {
+    flex: 1;
+    height: 0;
+}
+
+.chat-list {
+    padding: 28rpx;
+}
+
+.msg {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 26rpx;
+}
+
+.msg-me {
+    flex-direction: row-reverse;
+}
+
+.msg-avatar {
+    width: 68rpx;
+    height: 68rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    font-size: 26rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 16rpx;
+}
+
+.msg-me .msg-avatar {
+    background: #1f2333;
+    margin-right: 0;
+    margin-left: 16rpx;
+    font-size: 24rpx;
+}
+
+.msg-bubble {
+    max-width: 74%;
+    background: #ffffff;
+    border-radius: 6rpx 24rpx 24rpx 24rpx;
+    padding: 20rpx 24rpx;
+    box-shadow: 0 6rpx 18rpx rgba(24, 32, 64, 0.05);
+}
+
+.msg-me .msg-bubble {
+    background: linear-gradient(135deg, #4f46e5, #6d4bea);
+    border-radius: 24rpx 6rpx 24rpx 24rpx;
+}
+
+.msg-type {
+    display: inline-block;
+    font-size: 20rpx;
+    padding: 2rpx 14rpx;
+    border-radius: 999rpx;
+    background: #eef0ff;
+    color: #4f46e5;
+    margin-bottom: 10rpx;
+}
+
+.msg-text {
+    display: block;
+    font-size: 27rpx;
+    line-height: 1.7;
+    color: #1f2333;
+    word-break: break-all;
+}
+
+.msg-me .msg-text {
+    color: #ffffff;
+}
+
+.t-input-area {
+    flex-shrink: 0;
+    background: #ffffff;
+    padding: 20rpx 28rpx 32rpx;
+    border-radius: 30rpx 30rpx 0 0;
+    box-shadow: 0 -8rpx 24rpx rgba(24, 32, 64, 0.06);
+}
+
+.q-tip {
+    font-size: 22rpx;
+    color: #6b7280;
+    background: #f7f8fc;
+    border-radius: 16rpx;
+    padding: 14rpx 18rpx;
+    margin-bottom: 14rpx;
+    line-height: 1.55;
+}
+
+.t-textarea {
+    width: 100%;
+    min-height: 150rpx;
+    max-height: 280rpx;
+    background: #f5f6fa;
+    border-radius: 20rpx;
+    padding: 20rpx 22rpx;
+    font-size: 27rpx;
+    line-height: 1.6;
+}
+
+.t-submit {
+    padding: 0 34rpx;
+}
+
+/* ============ 电话面试 ============ */
+.call-page {
+    position: relative;
+    height: 100vh;
+    background: linear-gradient(170deg, #14172a 0%, #1f2440 45%, #2c2a5e 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.call-glow {
+    position: absolute;
+    top: -220rpx;
+    left: 50%;
+    width: 620rpx;
+    height: 620rpx;
+    margin-left: -310rpx;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.35) 0%, rgba(124, 92, 255, 0) 70%);
+}
+
+.call-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26rpx 32rpx;
+    flex-shrink: 0;
+}
+
+.call-time {
+    font-size: 30rpx;
+    font-weight: 700;
+    letter-spacing: 2rpx;
+}
+
+.call-round {
+    font-size: 22rpx;
+    opacity: 0.68;
+}
+
+.call-end {
+    font-size: 23rpx;
+    padding: 10rpx 24rpx;
+    border-radius: 999rpx;
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.call-main {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10rpx 40rpx 0;
+    overflow: hidden;
+}
+
+.call-avatar {
+    width: 148rpx;
+    height: 148rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c5cff, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52rpx;
+    font-weight: 800;
+    letter-spacing: 2rpx;
+    box-shadow: 0 0 0 14rpx rgba(124, 92, 255, 0.16), 0 0 0 28rpx rgba(124, 92, 255, 0.07);
+    margin-top: 12rpx;
+}
+
+.call-name {
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-top: 34rpx;
+}
+
+.call-status {
+    font-size: 23rpx;
+    opacity: 0.65;
+    margin-top: 10rpx;
+}
+
+.call-wave {
+    display: flex;
+    align-items: center;
+    height: 64rpx;
+    margin-top: 16rpx;
+}
+
+.wave-bar {
+    width: 8rpx;
+    border-radius: 999rpx;
+    background: #a78bfa;
+    margin: 0 6rpx;
+    animation: wave 0.9s ease-in-out infinite;
+}
+
+.wb-1 { height: 18rpx; animation-delay: 0s; }
+.wb-2 { height: 38rpx; animation-delay: 0.1s; }
+.wb-3 { height: 56rpx; animation-delay: 0.2s; }
+.wb-4 { height: 28rpx; animation-delay: 0.3s; }
+.wb-5 { height: 50rpx; animation-delay: 0.15s; }
+.wb-6 { height: 34rpx; animation-delay: 0.25s; }
+.wb-7 { height: 20rpx; animation-delay: 0.05s; }
+
+@keyframes wave {
+    0%, 100% { transform: scaleY(0.45); opacity: 0.6; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+.call-question {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2rpx solid rgba(255, 255, 255, 0.1);
+    border-radius: 28rpx;
+    padding: 26rpx 28rpx;
+    margin-top: 30rpx;
+}
+
+.call-q-type {
+    display: inline-block;
+    font-size: 20rpx;
+    padding: 4rpx 16rpx;
+    border-radius: 999rpx;
+    background: rgba(167, 139, 250, 0.25);
+    color: #c4b5fd;
+    margin-bottom: 12rpx;
+}
+
+.call-q-text {
+    display: block;
+    font-size: 28rpx;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.call-panel {
+    position: relative;
+    flex-shrink: 0;
+    background: rgba(20, 23, 42, 0.82);
+    border-top: 2rpx solid rgba(255, 255, 255, 0.08);
+    border-radius: 32rpx 32rpx 0 0;
+    padding: 24rpx 28rpx 36rpx;
+}
+
+.rec-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16rpx;
+}
+
+.rec-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 14rpx 28rpx;
+    border-radius: 999rpx;
+    background: rgba(124, 92, 255, 0.25);
+    color: #ffffff;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.rec-on {
+    background: #ef4444;
+}
+
+.rec-dot {
+    width: 16rpx;
+    height: 16rpx;
+    border-radius: 50%;
+    background: #ffffff;
+    margin-right: 12rpx;
+}
+
+.rec-label {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.rec-state {
+    font-size: 22rpx;
+    color: rgba(255, 255, 255, 0.55);
+    margin-left: 16rpx;
+}
+
+.call-input {
+    width: 100%;
+    height: 104rpx;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20rpx;
+    padding: 18rpx 22rpx;
+    font-size: 25rpx;
+    color: #ffffff;
+    margin-bottom: 16rpx;
+}
+
+.call-submit {
+    background: linear-gradient(135deg, #7c5cff, #a78bfa);
+    color: #ffffff;
+    height: 84rpx;
+    font-size: 29rpx;
+}
+
+.call-feedback {
+    max-height: 62vh;
+    overflow-y: auto;
+    color: #1f2333;
+    background: #ffffff;
+}
+
+.call-next {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    height: 84rpx;
+    font-size: 29rpx;
+}
+
+/* ============ 视频面试 ============ */
+.video-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #14172a;
+}
+
+.video-stage {
+    position: relative;
+    height: 46vh;
+    background: #0f1222;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.cam {
+    width: 100%;
+    height: 100%;
+}
+
+.cam-fallback {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1c2140, #2b2558);
+    color: #ffffff;
+}
+
+.cam-fallback-icon {
+    font-size: 64rpx;
+    margin-bottom: 16rpx;
+}
+
+.cam-fallback-text {
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.cam-fallback-sub {
+    font-size: 22rpx;
+    opacity: 0.65;
+    margin-top: 10rpx;
+}
+
+.cam-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22rpx 28rpx;
+}
+
+.cam-pill {
+    font-size: 22rpx;
+    color: #ffffff;
+    background: rgba(15, 18, 34, 0.55);
+    padding: 10rpx 22rpx;
+    border-radius: 999rpx;
+}
+
+.cam-end {
+    font-size: 22rpx;
+    color: #ffffff;
+    background: rgba(239, 68, 68, 0.8);
+    padding: 10rpx 24rpx;
+    border-radius: 999rpx;
+}
+
+.cam-info {
+    position: absolute;
+    left: 28rpx;
+    bottom: 24rpx;
+    font-size: 22rpx;
+    color: #ffffff;
+    background: rgba(15, 18, 34, 0.55);
+    padding: 8rpx 20rpx;
+    border-radius: 999rpx;
+}
+
+.video-panel {
+    flex: 1;
+    min-height: 0;
+    background: #ffffff;
+    border-radius: 32rpx 32rpx 0 0;
+    margin-top: -24rpx;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-scroll {
+    height: 100%;
+    padding: 28rpx 28rpx 0;
+    box-sizing: border-box;
+}
+
+.video-q-card {
+    background: #f7f8fc;
+    border-radius: 22rpx;
+    padding: 24rpx;
+    margin-bottom: 20rpx;
+}
+
+.video-q-type {
+    display: inline-block;
+    font-size: 20rpx;
+    padding: 4rpx 16rpx;
+    border-radius: 999rpx;
+    background: #eef0ff;
+    color: #4f46e5;
+    margin-bottom: 10rpx;
+}
+
+.video-q-text {
+    display: block;
+    font-size: 28rpx;
+    line-height: 1.65;
+    color: #1f2333;
+}
+
+.rec-state-dark {
+    font-size: 22rpx;
+    color: #8a90a2;
+    margin-left: 16rpx;
+}
+
+.video-input {
+    width: 100%;
+    height: 100rpx;
+    background: #f5f6fa;
+    border-radius: 20rpx;
+    padding: 18rpx 22rpx;
+    font-size: 25rpx;
+    margin-bottom: 4rpx;
+}
+
+.video-panel .rec-btn {
+    background: #eef0ff;
+    color: #4f46e5;
+}
+
+.video-panel .rec-btn.rec-on {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.video-panel .rec-label {
+    color: inherit;
+}
+
+.video-bottom-space {
+    height: 60rpx;
+}

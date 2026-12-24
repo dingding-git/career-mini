@@ -1,0 +1,122 @@
+<view class="page">
+  <view class="intro-card">
+    <text class="intro-title">录入企业人才需求</text>
+    <text class="intro-sub">老师、在校生、已毕业校友都可以录入岗位信息。粘贴岗位 JD，AI 将自动拆解出核心技能要求，用于人岗匹配和个性化推荐。</text>
+  </view>
+
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">岗位信息</text>
+      <text class="link" bindtap="fillSample">填入示例 JD</text>
+    </view>
+
+    <view class="form-item">
+      <view class="field-label">岗位名称 *</view>
+      <input class="input" placeholder="例如：大模型应用开发实习生" value="{{form.title}}" data-field="title" bindinput="onInput" />
+    </view>
+
+    <view class="row">
+      <view class="form-item grow mr16">
+        <view class="field-label">公司 / 单位 *</view>
+        <input class="input" placeholder="例如：星河智能科技" value="{{form.company}}" data-field="company" bindinput="onInput" />
+      </view>
+      <view class="form-item grow">
+        <view class="field-label">工作城市</view>
+        <input class="input" placeholder="杭州" value="{{form.city}}" data-field="city" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="row">
+      <view class="form-item grow mr16">
+        <view class="field-label">薪资待遇</view>
+        <input class="input" placeholder="例如：200-300元/天" value="{{form.salary}}" data-field="salary" bindinput="onInput" />
+      </view>
+      <view class="form-item grow">
+        <view class="field-label">岗位类型</view>
+        <picker range="{{typeOptions}}" value="{{form.typeIndex}}" bindchange="onTypeChange">
+          <view class="picker-box">{{typeOptions[form.typeIndex]}}<text class="muted">⌄</text></view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="field-label">岗位描述（JD）*</view>
+      <textarea class="textarea jd-area" placeholder="粘贴岗位职责与任职要求，AI 会从中识别技能关键词，例如：熟悉 Python、了解大模型、掌握 SQL……" value="{{form.jd}}" data-field="jd" bindinput="onInput" maxlength="2000"></textarea>
+    </view>
+
+    <view class="error-tip" wx:if="{{error}}">{{error}}</view>
+    <view class="btn btn-primary {{analyzing ? 'btn-disabled' : ''}}" bindtap="runAnalyze">
+      {{analyzing ? 'AI 正在解析岗位需求…' : '✨ AI 分析岗位需求'}}
+    </view>
+  </view>
+
+  <!-- AI 分析结果 -->
+  <view class="card analysis-card" wx:if="{{analyzed && analysis}}">
+    <view class="card-hd">
+      <text class="card-title">AI 技能解析结果</text>
+      <text class="chip chip-brand ai-chip">{{aiBadge}}</text>
+    </view>
+
+    <block wx:if="{{!editingSummary}}">
+      <view class="ai-summary">{{analysis.summary}}</view>
+      <view class="summary-edit-row">
+        <text class="edit-summary-link" bindtap="startEditSummary">✎ 编辑摘要</text>
+      </view>
+    </block>
+    <block wx:else>
+      <textarea class="textarea summary-edit" placeholder="编辑岗位画像与准备建议…" value="{{summaryDraft}}" bindinput="onSummaryInput" maxlength="400"></textarea>
+      <view class="row mt16">
+        <view class="btn btn-sm btn-primary" bindtap="saveSummary">保存摘要</view>
+        <view class="btn btn-sm btn-plain ml16" bindtap="cancelSummary">取消</view>
+      </view>
+    </block>
+
+    <view class="row between mt24 mb16">
+      <text class="field-label" style="margin-bottom:0;">技能要求（{{skillRows.length}} 项）</text>
+      <text class="muted small">点权重可切换，点 × 移除</text>
+    </view>
+    <view class="row wrap">
+      <view class="skill-tag sk-{{item.weight}}" wx:for="{{skillRows}}" wx:key="name">
+        <text>{{item.name}}</text>
+        <text class="sk-weight sk-weight-btn" data-name="{{item.name}}" bindtap="toggleWeight">{{item.weightText}} ⇄</text>
+        <text class="sk-del" data-name="{{item.name}}" bindtap="removeSkill">×</text>
+      </view>
+    </view>
+
+    <view class="add-skill-row mt16">
+      <input class="input add-skill-input" placeholder="补充技能（支持自定义），如：LangGraph / 沟通表达" value="{{newSkill}}" bindinput="onNewSkillInput" />
+      <view class="btn btn-sm add-skill-btn" bindtap="addSkill">添加</view>
+    </view>
+    <text class="muted small skill-note">权重按「加分 → 重要 → 核心」循环切换；未收录的技能也可以直接输入名称添加</text>
+
+    <view class="divider"></view>
+    <view class="row between">
+      <text class="field-label" style="margin-bottom:0;">AI 提取的岗位职责（{{analysis.responsibilities.length}} 条）</text>
+      <text class="edit-summary-link" wx:if="{{!editingResp}}" bindtap="startEditResp">✎ 编辑</text>
+    </view>
+    <block wx:if="{{!editingResp}}">
+      <view class="resp-list">
+        <view class="resp-item" wx:for="{{analysis.responsibilities}}" wx:key="index">
+          <text class="resp-dot">{{index + 1}}</text>
+          <text class="resp-text">{{item}}</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <textarea class="textarea summary-edit" placeholder="每行一条岗位职责，最多 8 条" value="{{respDraft}}" bindinput="onRespInput" maxlength="600"></textarea>
+      <view class="row mt16">
+        <view class="btn btn-sm btn-primary" bindtap="saveResp">保存职责</view>
+        <view class="btn btn-sm btn-plain ml16" bindtap="cancelResp">取消</view>
+      </view>
+    </block>
+    <view class="dir-row mt16">
+      <text class="chip chip-brand">方向：{{analysis.direction}}</text>
+      <text class="chip chip-warn">门槛：{{analysis.level}}</text>
+    </view>
+  </view>
+
+  <view class="submit-area" wx:if="{{analyzed}}">
+    <view class="btn btn-primary {{saving ? 'btn-disabled' : ''}}" bindtap="save">{{saving ? '发布中…' : '确认发布岗位'}}</view>
+    <text class="submit-tip">发布后，学生可在岗位库看到该岗位并获得匹配度分析，教师和企业可一键推荐学生。</text>
+  </view>
+</view>

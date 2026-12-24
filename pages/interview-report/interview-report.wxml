@@ -1,0 +1,121 @@
+<view class="page" wx:if="{{exists}}">
+  <!-- 总览卡片 -->
+  <view class="report-hero">
+    <view class="row between">
+      <view class="grow">
+        <text class="rh-label">模拟面试报告</text>
+        <text class="rh-job">{{report.jobTitle}}</text>
+        <text class="rh-sub">{{report.company}} · {{report.roundText}}</text>
+        <view class="row wrap rh-tags">
+          <text class="rh-tag">{{report.modeText}}</text>
+          <text class="rh-tag">完成 {{report.answeredCount}}/{{report.totalCount}} 题</text>
+        </view>
+      </view>
+      <view class="rh-score">
+        <text class="rh-num">{{report.score}}</text>
+        <text class="rh-unit">综合得分</text>
+      </view>
+    </view>
+    <view class="rh-level-row">
+      <text class="rh-level">{{report.level}}</text>
+      <text class="rh-date">{{report.date}}</text>
+    </view>
+  </view>
+
+  <!-- 综合评价 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">AI 综合评价</text>
+      <text class="chip chip-brand ai-chip">基于本次作答生成</text>
+    </view>
+
+    <view class="sum-block">
+      <text class="sum-title sum-good">✓ 表现亮点</text>
+      <view class="sum-item" wx:for="{{report.strengths}}" wx:key="*this">
+        <text class="sum-dot dot-good"></text>
+        <text class="sum-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="sum-block">
+      <text class="sum-title sum-warn">! 待改进短板</text>
+      <view class="sum-item" wx:for="{{report.weaknesses}}" wx:key="*this">
+        <text class="sum-dot dot-warn"></text>
+        <text class="sum-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="sum-block">
+      <text class="sum-title sum-brand">→ 下一步建议</text>
+      <view class="sum-item" wx:for="{{report.suggestions}}" wx:key="*this">
+        <text class="sum-dot dot-brand"></text>
+        <text class="sum-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="weak-row" wx:if="{{report.weakSkills.length}}">
+      <text class="weak-label">重点补齐：</text>
+      <text class="chip chip-danger" wx:for="{{report.weakSkills}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 行动按钮 -->
+  <view class="row act-row">
+    <view class="btn btn-primary grow" bindtap="goGrowth">查看成长路径，补齐短板</view>
+  </view>
+  <view class="row act-row act-row2">
+    <view class="btn btn-plain grow" bindtap="againSame">再面一次</view>
+    <view class="btn btn-plain grow ml16" bindtap="goInterview">返回面试首页</view>
+  </view>
+
+  <!-- 逐题复盘 -->
+  <view class="row between section-h">
+    <view class="row"><view class="section-dot"></view><text>逐题复盘（{{answers.length}} 题）</text></view>
+  </view>
+
+  <view wx:if="{{answers.length}}">
+    <view class="ans-card" wx:for="{{answers}}" wx:key="index">
+      <view class="row between">
+        <view class="row grow">
+          <text class="ans-idx">Q{{item.index}}</text>
+          <text class="chip chip-muted ans-type">{{item.type}}</text>
+        </view>
+        <view class="ans-score score-{{item.cls}}">
+          <text class="ans-score-num">{{item.score}}</text>
+          <text class="ans-score-unit">分</text>
+        </view>
+      </view>
+      <text class="ans-q">{{item.question}}</text>
+
+      <view class="ans-answer">
+        <text class="ans-label">我的回答{{item.durationText ? ' · 用时 ' + item.durationText : ''}}</text>
+        <text class="ans-answer-text">{{item.answerText}}</text>
+      </view>
+
+      <view class="ans-fb">
+        <view class="ans-fb-row" wx:if="{{item.strengths.length}}">
+          <text class="fb-tag fb-good">亮点</text>
+          <text class="fb-text">{{item.strengths[0]}}</text>
+        </view>
+        <view class="ans-fb-row" wx:if="{{item.weaknesses.length}}">
+          <text class="fb-tag fb-warn">改进</text>
+          <text class="fb-text">{{item.weaknesses[0]}}</text>
+        </view>
+        <view class="ans-suggest">建议：{{item.suggestion}}</view>
+        <view class="row wrap mt16" wx:if="{{item.missing.length}}">
+          <text class="ans-kw-label">可补充要点：</text>
+          <text class="chip chip-warn" wx:for="{{item.missing}}" wx:for-item="kw" wx:key="*this">{{kw}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <text class="empty-emoji">📝</text>
+    <text>本次面试尚未作答任何题目</text>
+  </view>
+</view>
+
+<view class="empty" wx:if="{{!exists}}">
+  <text class="empty-emoji">📄</text>
+  <text>面试报告不存在或已被删除</text>
+</view>

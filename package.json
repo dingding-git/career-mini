@@ -1,0 +1,9 @@
+{
+  "name": "career-ai-coach-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "职途AI - AI赋能职业发展与面试指导小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev"
+  }
+}

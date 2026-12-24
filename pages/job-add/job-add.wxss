@@ -1,0 +1,180 @@
+.intro-card {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border-radius: 30rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    color: #ffffff;
+}
+
+.intro-title {
+    display: block;
+    font-size: 36rpx;
+    font-weight: 800;
+}
+
+.intro-sub {
+    display: block;
+    font-size: 25rpx;
+    opacity: 0.9;
+    line-height: 1.7;
+    margin-top: 12rpx;
+}
+
+.jd-area {
+    min-height: 260rpx;
+}
+
+.mr16 {
+    margin-right: 16rpx;
+}
+
+.error-tip {
+    color: #dc2626;
+    font-size: 24rpx;
+    margin-bottom: 16rpx;
+}
+
+.analysis-card {
+    border: 2rpx solid #e9e8ff;
+}
+
+.ai-chip {
+    margin: 0;
+    padding: 4rpx 16rpx;
+    font-size: 20rpx;
+}
+
+.ai-summary {
+    background: linear-gradient(135deg, #f6f5ff, #f0f7ff);
+    border-radius: 20rpx;
+    padding: 24rpx;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #3d4460;
+    border-left: 6rpx solid #7c3aed;
+}
+
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 10rpx 18rpx;
+    border-radius: 999rpx;
+    margin: 0 12rpx 14rpx 0;
+    font-size: 25rpx;
+    background: #f2f3f9;
+    color: #374151;
+}
+
+.sk-3 { background: #feecec; color: #b91c1c; }
+.sk-2 { background: #fff3e0; color: #b45309; }
+.sk-1 { background: #eef0ff; color: #4338ca; }
+
+.sk-weight {
+    font-size: 19rpx;
+    margin-left: 10rpx;
+    opacity: 0.75;
+}
+
+.sk-weight-btn {
+    opacity: 1;
+    padding: 2rpx 10rpx;
+    border-radius: 10rpx;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.summary-edit-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12rpx;
+}
+
+.edit-summary-link {
+    font-size: 24rpx;
+    color: #4f46e5;
+    font-weight: 600;
+    padding: 6rpx 12rpx;
+}
+
+.summary-edit {
+    min-height: 160rpx;
+    font-size: 26rpx;
+}
+
+.skill-note {
+    display: block;
+    margin-top: 12rpx;
+    line-height: 1.5;
+}
+
+.ml16 {
+    margin-left: 16rpx;
+}
+
+.sk-del {
+    margin-left: 12rpx;
+    font-size: 28rpx;
+    opacity: 0.6;
+    padding: 0 4rpx;
+}
+
+.add-skill-row {
+    display: flex;
+    align-items: center;
+}
+
+.add-skill-input {
+    flex: 1;
+    margin-right: 14rpx;
+}
+
+.add-skill-btn {
+    flex-shrink: 0;
+    height: 84rpx;
+    border-radius: 20rpx;
+    padding: 0 30rpx;
+}
+
+.resp-list {
+    margin-top: 20rpx;
+}
+
+.resp-item {
+    display: flex;
+    margin-bottom: 14rpx;
+}
+
+.resp-dot {
+    width: 34rpx;
+    height: 34rpx;
+    border-radius: 50%;
+    background: #eef0ff;
+    color: #4f46e5;
+    font-size: 21rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 14rpx;
+    margin-top: 4rpx;
+}
+
+.resp-text {
+    flex: 1;
+    font-size: 25rpx;
+    color: #424a5e;
+    line-height: 1.65;
+}
+
+.submit-area {
+    padding: 8rpx 0 40rpx;
+}
+
+.submit-tip {
+    display: block;
+    text-align: center;
+    font-size: 22rpx;
+    color: #9aa0b2;
+    margin-top: 16rpx;
+    line-height: 1.6;
+}

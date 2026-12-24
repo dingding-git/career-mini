@@ -1,0 +1,161 @@
+<view class="page">
+  <!-- 能力概览 -->
+  <view class="overview">
+    <view class="row between">
+      <view>
+        <text class="ov-label">综合能力指数</text>
+        <view class="row ov-index-row">
+          <text class="ov-index">{{abilityIndex}}</text>
+          <text class="ov-unit">/ 100</text>
+        </view>
+        <text class="ov-tip">基于 {{skillCount}} 项技能的自评等级计算，可在下方随时调整</text>
+      </view>
+      <view class="ov-ring">
+        <text class="ov-ring-num">{{skillCount}}</text>
+        <text class="ov-ring-label">项技能</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技能自评 -->
+  <view class="card">
+    <view class="card-hd">
+      <view>
+        <text class="card-title">专业技能自评</text>
+        <text class="muted small block mt8">点击星星给自己打分：1 了解 → 5 精通</text>
+      </view>
+      <view class="btn btn-sm btn-primary" bindtap="openAddSkill">＋ 添加</view>
+    </view>
+
+    <view wx:if="{{groups.length}}">
+      <view class="skill-group" wx:for="{{groups}}" wx:key="cat">
+        <text class="group-title">{{item.cat}} · {{item.count}}</text>
+        <view class="skill-row" wx:for="{{item.items}}" wx:for-item="sk" wx:key="name">
+          <view class="grow">
+            <text class="skill-name">{{sk.name}}</text>
+            <text class="skill-level level-{{sk.level}}">{{sk.levelText}}</text>
+          </view>
+          <view class="stars">
+            <text class="star {{st.on ? 'star-on' : ''}}" wx:for="{{sk.stars}}" wx:for-item="st" wx:key="n" data-name="{{sk.name}}" data-level="{{st.n}}" bindtap="setLevel">★</text>
+          </view>
+          <text class="skill-del" data-name="{{sk.name}}" bindtap="removeSkill">×</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text class="empty-emoji">🎯</text>
+      <text>还没有技能记录，点击右上角「添加」开始自评</text>
+    </view>
+  </view>
+
+  <!-- 项目经历 -->
+  <view class="card">
+    <view class="card-hd">
+      <view>
+        <text class="card-title">项目与实践经历</text>
+        <text class="muted small block mt8">AI 生成简历时会自动挑选与目标岗位最相关的项目</text>
+      </view>
+      <view class="btn btn-sm btn-primary" bindtap="openAddProject">＋ 添加</view>
+    </view>
+
+    <view wx:if="{{projectRows.length}}">
+      <view class="proj-card" wx:for="{{projectRows}}" wx:key="id">
+        <view class="row between">
+          <text class="proj-name">{{item.name}}</text>
+          <view class="row">
+            <text class="proj-op" data-id="{{item.id}}" bindtap="openEditProject">编辑</text>
+            <text class="proj-op proj-del" data-id="{{item.id}}" bindtap="deleteProject">删除</text>
+          </view>
+        </view>
+        <text class="proj-meta">{{item.role}}{{item.role && item.period ? ' · ' : ''}}{{item.period}}</text>
+        <text class="proj-desc">{{item.desc}}</text>
+        <view class="row wrap mt16" wx:if="{{item.skills.length}}">
+          <text class="chip chip-brand" wx:for="{{item.skills}}" wx:for-item="s" wx:key="*this">{{s}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text class="empty-emoji">🧩</text>
+      <text>还没有项目经历，课程设计、竞赛、自学作品都可以写进来</text>
+    </view>
+  </view>
+
+  <!-- 想学技能 -->
+  <view class="card">
+    <view class="card-hd">
+      <view>
+        <text class="card-title">我想学的技能</text>
+        <text class="muted small block mt8">老师可在学情看板看到大家的学习意愿，用于调整教学重点</text>
+      </view>
+      <view class="btn btn-sm" bindtap="openAddWant">＋ 添加</view>
+    </view>
+    <view class="row wrap" wx:if="{{wantList.length}}">
+      <view class="want-chip" wx:for="{{wantList}}" wx:key="name">
+        <text>{{item.name}}</text>
+        <text class="want-del" data-name="{{item.name}}" bindtap="removeWant">×</text>
+      </view>
+    </view>
+    <view class="empty small-empty" wx:else>
+      <text>还没有想学的技能，添加后成长路径会优先推荐相关岗位</text>
+    </view>
+  </view>
+
+  <!-- 技能选择弹层 -->
+  <view class="mask" wx:if="{{picker.show}}" bindtap="closePicker">
+    <view class="sheet safe-bottom" catchtap="noop">
+      <view class="row between mb16">
+        <text class="sheet-title" style="margin-bottom:0;">{{picker.title}}</text>
+        <text class="sheet-close" bindtap="closePicker">关闭</text>
+      </view>
+      <input class="input mb16" placeholder="搜索技能，或直接输入自定义技能名（最多 20 字）" value="{{picker.keyword}}" bindinput="onPickerInput" />
+      <scroll-view scroll-y class="picker-list">
+        <view class="picker-item" wx:for="{{picker.items}}" wx:key="name" data-name="{{item.name}}" bindtap="pickSkill">
+          <view>
+            <text class="picker-name">{{item.name}}</text>
+            <text class="picker-cat">{{item.cat}}</text>
+          </view>
+          <text class="picker-add">{{item.custom ? '＋ 添加' : '＋ 选择'}}</text>
+        </view>
+        <view class="empty" wx:if="{{!picker.items.length}}">
+          <text>输入技能名称即可自定义添加，如：LangGraph</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 项目表单弹层 -->
+  <view class="mask" wx:if="{{projectForm.show}}" bindtap="closeProject">
+    <view class="sheet safe-bottom" catchtap="noop">
+      <view class="sheet-title">{{projectForm.editId ? '编辑项目经历' : '添加项目经历'}}</view>
+
+      <view class="form-item">
+        <view class="field-label">项目名称 *</view>
+        <input class="input" placeholder="例如：基于 RAG 的课程问答助手" value="{{projectForm.name}}" data-field="name" bindinput="onProjectInput" />
+      </view>
+      <view class="row">
+        <view class="form-item grow mr16">
+          <view class="field-label">担任角色</view>
+          <input class="input" placeholder="例如：核心开发" value="{{projectForm.role}}" data-field="role" bindinput="onProjectInput" />
+        </view>
+        <view class="form-item grow">
+          <view class="field-label">时间</view>
+          <input class="input" placeholder="2025.09 - 2025.11" value="{{projectForm.period}}" data-field="period" bindinput="onProjectInput" />
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="field-label">项目描述与成果 *</view>
+        <textarea class="textarea" placeholder="用 2-3 句话写清楚：做了什么、怎么做的、取得什么结果（尽量带数据）" value="{{projectForm.desc}}" data-field="desc" bindinput="onProjectInput" maxlength="500"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="field-label">用到的技能（可多选）</view>
+        <view class="row wrap">
+          <text class="pick-chip {{item.on ? 'pick-on' : ''}}" wx:for="{{projectForm.skillOptions}}" wx:key="name" data-index="{{index}}" bindtap="toggleProjectSkill">{{item.name}}</text>
+        </view>
+        <text class="muted small">技能列表来自你的技能自评和目标岗位，添加技能后可在此选择</text>
+      </view>
+      <view class="error-tip" wx:if="{{projectForm.error}}">{{projectForm.error}}</view>
+      <view class="btn btn-primary" bindtap="saveProject">保存项目经历</view>
+      <view class="btn btn-plain mt16" bindtap="closeProject">取消</view>
+    </view>
+  </view>
+</view>
